@@ -1,0 +1,20 @@
+---
+import { Image } from 'astro:assets';
+import Base from './Base.astro';
+import logo from '../assets/logo.png';
+import { site } from '../config/site';
+interface Props { title: string; }
+const { title } = Astro.props;
+---
+<Base>
+  <header class="header"><div class="wrap header-in">
+    <a href="/" class="brand"><Image src={logo} alt={site.name} width={140} /></a>
+    <a href="/#paquetes" class="btn btn-sm">COMPRAR</a>
+  </div></header>
+  <main class="wrap narrow legal">
+    <h1>{title}</h1>
+    <p class="todo">Texto de ejemplo. Revísalo y ajústalo a cómo opera tu negocio antes de publicar.</p>
+    <slot />
+    <p><a href="/">← Volver al inicio</a></p>
+  </main>
+</Base>

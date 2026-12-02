@@ -1,0 +1,8 @@
+---
+import Legal from '../layouts/Legal.astro';
+import { site } from '../config/site';
+---
+<Legal title="Aviso de privacidad">
+  <p>{site.name} es responsable del tratamiento de los datos personales que nos proporcionas (nombre, dirección, teléfono y correo), los cuales usamos únicamente para procesar y enviar tu pedido y darte atención.</p>
+  <p>Puedes ejercer tus derechos ARCO escribiendo a <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+</Legal>

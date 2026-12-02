@@ -1,0 +1,303 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Connector from '../components/Connector.astro';
+import BuyButton from '../components/BuyButton.astro';
+import logo from '../assets/logo.png';
+import { site, bundles, sizes, reviews, faqs } from '../config/site';
+
+const mxn = (n: number) =>
+  new Intl.NumberFormat('es-MX', { style: 'currency', currency: 'MXN', maximumFractionDigits: 0 }).format(n);
+
+const beneficios = [
+  'Une y sella en menos de 30 segundos',
+  'Sin cautín, sin pinzas de crimpar, sin cinta',
+  'Sello a prueba de agua, polvo y sal',
+  'Aguanta vibración de motor y carretera',
+];
+
+const trust = [
+  { icon: '🚚', t: 'Envío a todo México', d: 'Con número de guía' },
+  { icon: '↩️', t: '30 días de garantía', d: 'Devolución sin complicaciones' },
+  { icon: '💬', t: 'Soporte por WhatsApp', d: 'Te ayudamos a elegir' },
+];
+
+const pasos = [
+  { n: '1', t: 'Pela', d: 'Quita unos 7–10 mm de aislante a cada cable.' },
+  { n: '2', t: 'Inserta', d: 'Mete un cable por cada lado hasta que las puntas se toquen bajo el anillo plateado.' },
+  { n: '3', t: 'Calienta', d: 'Aplica calor al centro. La soldadura se funde, el tubo se encoge y los extremos sellan. Listo.' },
+];
+
+const usos = [
+  { icon: '🚗', t: 'Autos y camionetas', d: 'Faros, estéreo, alarmas, sensores' },
+  { icon: '🏍️', t: 'Motos', d: 'Direccionales, luces auxiliares, USB' },
+  { icon: '🚤', t: 'Lanchas', d: 'Ambiente salino y húmedo' },
+  { icon: '☀️', t: 'Paneles solares', d: 'Conexiones a la intemperie' },
+  { icon: '🚚', t: 'Tráileres y campers', d: 'Luces de remolque y 12 V' },
+  { icon: '🏠', t: 'Casa y jardín', d: 'Riego, luces exteriores, bombas' },
+];
+
+const comparativa = [
+  { f: 'A prueba de agua', tc: true, cr: false, ci: false },
+  { f: 'No necesita herramientas especiales', tc: true, cr: false, ci: true },
+  { f: 'Unión soldada (máxima conducción)', tc: true, cr: false, ci: false },
+  { f: 'Resiste vibración', tc: true, cr: true, ci: false },
+  { f: 'No se despega con el calor', tc: true, cr: true, ci: false },
+  { f: 'Puedes ver si quedó bien', tc: true, cr: false, ci: false },
+];
+
+const featured = bundles.find((b) => b.badge === 'MÁS VENDIDO') ?? bundles[0];
+const wa = `https://wa.me/${site.whatsapp}`;
+---
+<Base>
+  {site.topbar && <div class="topbar">{site.topbar}</div>}
+
+  <header class="header">
+    <div class="wrap header-in">
+      <a href="/" class="brand" aria-label={site.name}>
+        <Image src={logo} alt={site.name} width={140} densities={[1, 2]} loading="eager" />
+      </a>
+      {site.promoEndsAt && (
+        <div class="countdown" data-ends={site.promoEndsAt}>
+          La promo termina en <b data-cd>--:--:--</b>
+        </div>
+      )}
+      <a href="#paquetes" class="btn btn-sm">COMPRAR</a>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="kicker">CONECTORES TERMOCONTRAÍBLES CON SOLDADURA</p>
+        <h1>Une cables como profesional. <span class="hl">Sin cautín.</span></h1>
+        {site.rating && (
+          <p class="rating">
+            <span class="stars">{'★'.repeat(Math.round(site.rating.value))}</span>
+            {site.rating.value} · {site.rating.count} reseñas
+          </p>
+        )}
+        <p class="lead">
+          Un solo conector que solda, aísla y sella contra el agua. Solo pelas, insertas y calientas.
+        </p>
+        <ul class="checks">
+          {beneficios.map((b) => <li>{b}</li>)}
+        </ul>
+        <div class="hero-cta">
+          <BuyButton label="VER PAQUETES" />
+          <span class="from">Desde <b>{mxn(Math.min(...bundles.map((b) => b.price)))}</b></span>
+        </div>
+      </div>
+      <div class="hero-art">
+        <div class="art-card">
+          <Connector class="art-main" band="#E53935" />
+          <div class="art-row">
+            {sizes.map((s) => <span class="dot" style={`--c:${s.color}`} title={s.name}></span>)}
+          </div>
+          <p class="art-cap">4 tamaños con código de color</p>
+        </div>
+      </div>
+    </div>
+    <div class="wrap trust">
+      {trust.map((x) => (
+        <div class="trust-item"><span class="ti">{x.icon}</span><div><b>{x.t}</b><small>{x.d}</small></div></div>
+      ))}
+    </div>
+  </section>
+
+  <!-- PROBLEMA -->
+  <section class="sec dark">
+    <div class="wrap narrow center">
+      <p class="kicker">EL PROBLEMA</p>
+      <h2>La cinta de aislar se despega. El crimpado se afloja.</h2>
+      <p class="lead">
+        Una mala conexión es una falla que tarde o temprano aparece: luces que parpadean, sensores que marcan error,
+        cables verdes de óxido. TermoConecta deja una unión <b>soldada y sellada</b> que no le teme al agua, al calor ni a los baches.
+      </p>
+    </div>
+  </section>
+
+  <!-- CÓMO SE USA -->
+  <section class="sec" id="como-usar">
+    <div class="wrap">
+      <p class="kicker center">ASÍ DE FÁCIL</p>
+      <h2 class="center">3 pasos, 30 segundos</h2>
+      <div class="steps">
+        {pasos.map((p) => (
+          <div class="step"><span class="num">{p.n}</span><h3>{p.t}</h3><p>{p.d}</p></div>
+        ))}
+      </div>
+      <div class="center mt"><BuyButton label="LO QUIERO" /></div>
+    </div>
+  </section>
+
+  <!-- GUÍA DE TAMAÑOS -->
+  <section class="sec alt" id="tamanos">
+    <div class="wrap">
+      <p class="kicker center">GUÍA DE TAMAÑOS</p>
+      <h2 class="center">Un color para cada calibre</h2>
+      <div class="sizes">
+        {sizes.map((s) => (
+          <div class="size">
+            <span class="swatch" style={`--c:${s.color}`}></span>
+            <h3>{s.name}</h3>
+            <p class="awg">{s.awg}</p>
+            <p class="mm">{s.mm}</p>
+            <p class="uso">{s.uso}</p>
+          </div>
+        ))}
+      </div>
+      <p class="note center">¿Tu cable queda entre dos tamaños? Usa el más grande.</p>
+    </div>
+  </section>
+
+  <!-- APLICACIONES -->
+  <section class="sec">
+    <div class="wrap">
+      <p class="kicker center">DONDE LO NECESITES</p>
+      <h2 class="center">Para el taller, la carretera y la casa</h2>
+      <div class="uses">
+        {usos.map((u) => <div class="use"><span>{u.icon}</span><h3>{u.t}</h3><p>{u.d}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPARATIVA -->
+  <section class="sec alt">
+    <div class="wrap narrow">
+      <p class="kicker center">COMPARA</p>
+      <h2 class="center">TermoConecta vs. lo de siempre</h2>
+      <div class="table-wrap">
+        <table class="cmp">
+          <thead><tr><th></th><th class="us">TermoConecta</th><th>Conector de crimpar</th><th>Cinta de aislar</th></tr></thead>
+          <tbody>
+            {comparativa.map((r) => (
+              <tr>
+                <td>{r.f}</td>
+                <td class="us">{r.tc ? '✔' : '✖'}</td>
+                <td class={r.cr ? 'y' : 'n'}>{r.cr ? '✔' : '✖'}</td>
+                <td class={r.ci ? 'y' : 'n'}>{r.ci ? '✔' : '✖'}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAQUETES -->
+  <section class="sec offer" id="paquetes">
+    <div class="wrap">
+      <p class="kicker center">ELIGE TU KIT</p>
+      <h2 class="center">Paquetes TermoConecta</h2>
+      <div class="bundles">
+        {bundles.map((b) => (
+          <div class={`bundle ${b.id === featured.id ? 'featured' : ''}`}>
+            {b.badge && <span class="badge">{b.badge}</span>}
+            <h3>{b.name}</h3>
+            <p class="pieces">{b.pieces} piezas</p>
+            <p class="price">
+              {b.compareAt && <s>{mxn(b.compareAt)}</s>}
+              <b>{mxn(b.price)}</b>
+              <small>MXN</small>
+            </p>
+            <p class="unit">{new Intl.NumberFormat('es-MX', { style: 'currency', currency: 'MXN' }).format(b.price / b.pieces)} por conector</p>
+            <ul class="checks sm">{b.perks.map((p) => <li>{p}</li>)}</ul>
+            <BuyButton bundleId={b.id} label="COMPRAR" class="full" />
+          </div>
+        ))}
+      </div>
+      <p class="secure center">🔒 Pago seguro · Envío a toda la República · 30 días de garantía</p>
+    </div>
+  </section>
+
+  <!-- RESEÑAS (solo si hay reales) -->
+  {reviews.length > 0 && (
+    <section class="sec">
+      <div class="wrap">
+        <p class="kicker center">CLIENTES</p>
+        <h2 class="center">Lo que dicen quienes ya lo usan</h2>
+        <div class="reviews">
+          {reviews.map((r) => (
+            <figure class="review">
+              <span class="stars">{'★'.repeat(r.stars)}</span>
+              <blockquote>{r.text}</blockquote>
+              <figcaption><b>{r.name}</b> · {r.city}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- FAQ -->
+  <section class="sec alt" id="faq">
+    <div class="wrap narrow">
+      <p class="kicker center">DUDAS</p>
+      <h2 class="center">Preguntas frecuentes</h2>
+      <div class="faq">
+        {faqs.map((f) => (
+          <details><summary>{f.q}</summary><p>{f.a}</p></details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA FINAL -->
+  <section class="sec dark center">
+    <div class="wrap narrow">
+      <Connector class="art-final" band="#1E6FD9" />
+      <h2>Tu próxima conexión, a la primera.</h2>
+      <p class="lead">Elige tu kit y recíbelo en casa.</p>
+      <BuyButton label="VER PAQUETES" />
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="wrap foot-grid">
+      <div>
+        <Image src={logo} alt={site.name} width={110} densities={[1, 2]} />
+        <p>{site.horario}</p>
+      </div>
+      <div>
+        <h4>Contacto</h4>
+        <p><a href={wa} target="_blank" rel="noopener">WhatsApp</a></p>
+        <p><a href={`mailto:${site.email}`}>{site.email}</a></p>
+      </div>
+      <div>
+        <h4>Información</h4>
+        <p><a href="/envios">Envíos</a></p>
+        <p><a href="/devoluciones">Devoluciones</a></p>
+        <p><a href="/privacidad">Aviso de privacidad</a></p>
+        <p><a href="/terminos">Términos y condiciones</a></p>
+      </div>
+    </div>
+    <p class="wrap copy">© {new Date().getFullYear()} {site.name}. Hecho en México.</p>
+  </footer>
+
+  <!-- Barra fija en móvil -->
+  <div class="sticky">
+    <div>
+      <b>{featured.name}</b>
+      <small>{mxn(featured.price)} MXN</small>
+    </div>
+    <a href="#paquetes" class="btn btn-sm">COMPRAR</a>
+  </div>
+
+  <script>
+    const el = document.querySelector<HTMLElement>('[data-ends]');
+    if (el) {
+      const end = new Date(el.dataset.ends!).getTime();
+      const out = el.querySelector('[data-cd]')!;
+      const tick = () => {
+        const s = Math.max(0, Math.floor((end - Date.now()) / 1000));
+        if (s === 0) { el.remove(); return; }
+        const p = (n: number) => String(n).padStart(2, '0');
+        out.textContent = `${p(Math.floor(s / 3600))}:${p(Math.floor((s % 3600) / 60))}:${p(s % 60)}`;
+        setTimeout(tick, 1000);
+      };
+      tick();
+    }
+  </script>
+</Base>

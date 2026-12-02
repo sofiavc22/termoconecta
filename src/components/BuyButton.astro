@@ -1,0 +1,16 @@
+---
+import { site, bundles } from '../config/site';
+interface Props { bundleId?: string; label?: string; class?: string; }
+const { bundleId, label = 'QUIERO MI KIT', class: cls = '' } = Astro.props;
+
+let href = '#paquetes';
+if (bundleId) {
+  const b = bundles.find((x) => x.id === bundleId)!;
+  href = b.checkoutUrl ||
+    `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(`Hola, quiero el ${b.name} (${b.pieces} piezas) de ${site.name}.`)}`;
+}
+const external = href.startsWith('http');
+---
+<a class={`btn ${cls}`} href={href} {...external ? { target: '_blank', rel: 'noopener' } : {}}>
+  {label} <span aria-hidden="true">→</span>
+</a>
