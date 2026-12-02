@@ -22,10 +22,22 @@ export const site = {
   // Calificación promedio. Pon null hasta tener reseñas reales.
   rating: null as null | { value: number; count: number },
 
-  // Fecha real de fin de promoción (ISO). null = sin contador.
-  // Ejemplo: '2026-12-15T23:59:00-06:00'
-  promoEndsAt: null as null | string,
+  // Promoción de la franja roja. ⚠️ Pon la fecha REAL en que termina tu promo.
+  // Al llegar a cero, el contador desaparece solo.
+  promo: {
+    code: 'TERMO50',
+    endsAt: '2026-12-31T23:59:00-06:00',
+  } as null | { code: string; endsAt: string },
 };
+
+// Galería de producto. Pon tus fotos en /public/productos/ y lista aquí.
+// Mientras esté vacía, se muestran espacios de ejemplo.
+export const gallery: { src: string; alt: string }[] = [
+  { src: '/productos/1-kit.webp', alt: 'Kit TermoConecta de 500 conectores termorretráctiles en estuche' },
+  { src: '/productos/2-cableado.webp', alt: 'Conector TermoConecta sellando un cable en el motor' },
+  { src: '/productos/3-rapido.webp', alt: 'TermoConecta comparado con soldadura tradicional' },
+  { src: '/productos/4-tabla.webp', alt: 'Tabla de colores, calibres y piezas por caja' },
+];
 
 // Paquetes. `checkoutUrl` = link de pago (Shopify, Mercado Pago, Stripe…).
 // Si lo dejas vacío, el botón abre WhatsApp con el pedido ya escrito.
