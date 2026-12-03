@@ -78,7 +78,11 @@ const wa = `https://wa.me/${site.whatsapp}`;
       <div class="g-track" data-track>
         {gallery.length > 0
           ? gallery.map((g, i) => (
-              <div class="g-slide"><img src={g.src} alt={g.alt} loading={i === 0 ? 'eager' : 'lazy'} /></div>
+              <div class="g-slide">
+                {g.video
+                  ? <video src={g.src} poster={g.poster} autoplay muted loop playsinline preload="metadata" aria-label={g.alt}></video>
+                  : <img src={g.src} alt={g.alt} loading={i === 0 ? 'eager' : 'lazy'} />}
+              </div>
             ))
           : Array.from({ length: 7 }, (_, i) => (
               <div class="g-slide ph">
@@ -93,7 +97,8 @@ const wa = `https://wa.me/${site.whatsapp}`;
     <div class="thumbs" data-thumbs>
       {(gallery.length > 0 ? gallery : Array.from({ length: 7 }, () => null)).map((g, i) => (
         <button class={`thumb ${i === 0 ? 'on' : ''}`} data-i={i} aria-label={`Ver imagen ${i + 1}`}>
-          {g ? <img src={g.src} alt="" loading="lazy" /> : <span>{i + 1}</span>}
+          {g ? <img src={g.video ? g.poster : g.src} alt="" loading="lazy" /> : <span>{i + 1}</span>}
+          {g?.video && <span class="play" aria-hidden="true">▶</span>}
         </button>
       ))}
     </div>

@@ -33,8 +33,9 @@ export const site = {
 
 // Galería de producto. Pon tus fotos en /public/productos/ y lista aquí.
 // Mientras esté vacía, se muestran espacios de ejemplo.
-export const gallery: { src: string; alt: string }[] = [
+export const gallery: { src: string; alt: string; video?: boolean; poster?: string }[] = [
   { src: '/productos/0-estuche.webp', alt: 'Estuche TermoConecta con 500 conectores termorretráctiles' },
+  { src: '/productos/video-sellado.mp4', poster: '/productos/video-sellado.jpg', video: true, alt: 'Video: conector TermoConecta sellándose con calor' },
   { src: '/productos/1-kit.webp', alt: 'Kit TermoConecta de 500 conectores termorretráctiles en estuche' },
   { src: '/productos/2-cableado.webp', alt: 'Conector TermoConecta sellando un cable en el motor' },
   { src: '/productos/3-rapido.webp', alt: 'TermoConecta comparado con soldadura tradicional' },
