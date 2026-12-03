@@ -55,13 +55,14 @@ export const bundles = [
 ];
 export const defaultBundle = 'kit500';
 
-// Oferta adicional (casilla debajo de los paquetes). null = no se muestra.
+// Oferta adicional: se agrega a cualquier paquete. `compareAt` = su precio normal.
+// null = no se muestra.
 export const upsell = {
   id: 'pistola',
   name: 'Pistola de Calor TermoConecta',
-  price: 589,
-  compareAt: 1179 as number | null,
-  image: '', // ej. '/productos/pistola.webp' — vacío muestra un dibujo
+  price: 9,
+  compareAt: 589 as number | null,
+  image: '/productos/pistola.webp',
 } as null | { id: string; name: string; price: number; compareAt: number | null; image: string };
 
 // Link de pago. Vacío = el botón abre WhatsApp con el pedido ya escrito.
