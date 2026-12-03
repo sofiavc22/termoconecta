@@ -220,10 +220,9 @@ p { margin: 0 0 1em; }
 .thumb.on { border: 2px solid #a8a8a8; }
 @media (min-width: 800px) { .thumbs { gap: 14px; } .thumb { flex-basis: 72px; width: 72px; height: 72px; } .g-arrow { width: 40px; height: 40px; font-size: 28px; } }
 
-.pdp-rating { display: flex; align-items: center; gap: 12px; font-family: var(--head); font-size: 15px; margin: 34px 0 0; }
-.sq-stars { display: inline-flex; gap: 1px; }
-.sq-stars i { font-style: normal; width: 13px; height: 13px; display: grid; place-items: center; background: #dcdce6; color: #fff; font-size: 9px; }
-.sq-stars i.f { background: #00B67A; }
+.pdp-rating { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: min(16px, 3.55vw); letter-spacing: -.01em; white-space: nowrap; color: #222; margin: 34px 0 0; }
+.sq-stars { display: inline-flex; gap: 1px; font-size: min(19px, 4.3vw); line-height: 1; }
+.sq-stars i { font-style: normal; background: linear-gradient(90deg, #FFB400 var(--f), #d9d9d9 var(--f)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .pdp-title { font-size: 1.9rem; margin: 34px 0 10px; color: #222; }
 @media (min-width: 800px) { .pdp-title { font-size: 2.6rem; } }
 .pdp-lead { color: var(--muted); font-size: 1.05rem; }

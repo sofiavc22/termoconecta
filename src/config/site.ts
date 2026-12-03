@@ -19,8 +19,9 @@ export const site = {
   email: 'hola@termoconecta.mx',
   horario: 'Lun a Vie, 9:00 a 18:00 (hora del centro)',
 
-  // Calificación promedio. Pon null hasta tener reseñas reales.
-  rating: null as null | { value: number; count: number },
+  // Calificación REAL de tu tienda. Mientras sea null, la fila no se muestra.
+  // Ejemplo: { value: 4.8, count: 1250, source: 'TIKTOK SHOP' }
+  rating: null as null | { value: number; count: number; source: string },
 
   // Promoción de la franja roja. ⚠️ Pon la fecha REAL en que termina tu promo.
   // Al llegar a cero, el contador desaparece solo.

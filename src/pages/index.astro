@@ -101,9 +101,11 @@ const wa = `https://wa.me/${site.whatsapp}`;
     {site.rating && (
       <p class="pdp-rating">
         <span class="sq-stars">
-          {Array.from({ length: 5 }, (_, i) => <i class={i < Math.round(site.rating!.value) ? 'f' : ''}>★</i>)}
+          {Array.from({ length: 5 }, (_, i) => (
+            <i style={`--f:${Math.max(0, Math.min(1, site.rating!.value - i)) * 100}%`}>★</i>
+          ))}
         </span>
-        {site.rating.count.toLocaleString('es-MX')}+ RESEÑAS
+        {site.rating.count.toLocaleString('es-MX')}+ RESEÑAS EN {site.rating.source}
       </p>
     )}
 
