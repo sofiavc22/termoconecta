@@ -76,9 +76,12 @@ export const sizes = [
   { color: '#FFC928', name: 'Amarillo', awg: '12–10 AWG', mm: '3.3–5.3 mm²', uso: 'Alimentación, inversores, solar' },
 ];
 
-// Reseñas REALES de clientes. Déjalo vacío y la sección no se muestra.
-export const reviews: { name: string; city: string; stars: number; text: string }[] = [
-  // { name: 'Juan P.', city: 'Monterrey, NL', stars: 5, text: '...' },
+// Reseñas REALES de tus clientes (por ejemplo, copiadas de tu página de Facebook).
+// Mientras esté vacío, la sección no se muestra.
+// photo: opcional, ej. '/clientes/juan.jpg' (solo con permiso del cliente); sin foto se ven sus iniciales.
+// ago: hace cuánto, ej. '2 sem'. likes: número de reacciones (opcional).
+export const reviews: { name: string; text: string; ago?: string; likes?: number; photo?: string }[] = [
+  // { name: 'Juan P.', text: 'Los usé en el cableado de mi camioneta y quedaron perfectos.', ago: '3 sem', likes: 12 },
 ];
 
 export const faqs = [

@@ -4,8 +4,9 @@ import Base from '../layouts/Base.astro';
 import Connector from '../components/Connector.astro';
 import BuyButton from '../components/BuyButton.astro';
 import Checkout from '../components/Checkout.astro';
+import Reviews from '../components/Reviews.astro';
 import logo from '../assets/logo.png';
-import { site, bundles, sizes, reviews, faqs, gallery } from '../config/site';
+import { site, bundles, sizes, faqs, gallery } from '../config/site';
 
 const mxn = (n: number) =>
   new Intl.NumberFormat('es-MX', { style: 'currency', currency: 'MXN', maximumFractionDigits: 0 }).format(n);
@@ -120,6 +121,9 @@ const wa = `https://wa.me/${site.whatsapp}`;
   <!-- PASO 1: PAQUETES -->
   <Checkout />
 
+  <!-- RESEÑAS (solo si hay reales) -->
+  <Reviews />
+
   <section class="pdp-after">
     <p class="pdp-lead">Un solo conector que solda, aísla y sella contra el agua. Solo pelas, insertas y calientas.</p>
     <ul class="checks">
@@ -214,24 +218,6 @@ const wa = `https://wa.me/${site.whatsapp}`;
   </section>
 
 
-  <!-- RESEÑAS (solo si hay reales) -->
-  {reviews.length > 0 && (
-    <section class="sec">
-      <div class="wrap">
-        <p class="kicker center">CLIENTES</p>
-        <h2 class="center">Lo que dicen quienes ya lo usan</h2>
-        <div class="reviews">
-          {reviews.map((r) => (
-            <figure class="review">
-              <span class="stars">{'★'.repeat(r.stars)}</span>
-              <blockquote>{r.text}</blockquote>
-              <figcaption><b>{r.name}</b> · {r.city}</figcaption>
-            </figure>
-          ))}
-        </div>
-      </div>
-    </section>
-  )}
 
   <!-- FAQ -->
   <section class="sec alt" id="faq">

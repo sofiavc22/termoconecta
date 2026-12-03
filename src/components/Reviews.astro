@@ -1,0 +1,50 @@
+---
+import { reviews } from '../config/site';
+const initials = (n: string) => n.split(/\s+/).map((w) => w[0]).join('').slice(0, 2).toUpperCase();
+const colors = ['#1e6fd9', '#ff5a1f', '#0a8a0a', '#8e44ad', '#c0392b', '#16a085'];
+---
+{reviews.length > 0 && (
+  <section class="rv">
+    <h2 class="rv-title">OPINIONES DE NUESTROS CLIENTES</h2>
+    {reviews.map((r, i) => (
+      <article class="rv-item">
+        {r.photo
+          ? <img class="rv-av" src={r.photo} alt="" loading="lazy" />
+          : <span class="rv-av rv-ini" style={`background:${colors[i % colors.length]}`} aria-hidden="true">{initials(r.name)}</span>}
+        <div class="rv-main">
+          <div class="rv-bubble">
+            <b class="rv-name">{r.name}</b>
+            <p>{r.text}</p>
+          </div>
+          <div class="rv-meta">
+            {r.ago && <span>{r.ago}</span>}
+            <span class="rv-like">Me gusta</span>
+            <span>Responder</span>
+            {r.likes ? (
+              <span class="rv-react">
+                <svg viewBox="0 0 36 18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="#1877f2"/><path d="M5 8h2v5H5zM8 13V8l2-4c1 0 1.5.6 1.3 1.6L11 7.5h2.3c.8 0 1.3.7 1.1 1.4l-1 3.3c-.2.5-.6.8-1.1.8z" fill="#fff"/><circle cx="25" cy="9" r="8" fill="#f33e58"/><path d="M25 13.5s-4.5-2.6-4.5-5.3c0-1.3 1-2.2 2.1-2.2.9 0 1.6.5 2.4 1.4.8-.9 1.5-1.4 2.4-1.4 1.2 0 2.1.9 2.1 2.2 0 2.7-4.5 5.3-4.5 5.3z" fill="#fff"/></svg>
+                {r.likes}
+              </span>
+            ) : null}
+          </div>
+        </div>
+      </article>
+    ))}
+  </section>
+)}
+
+<style>
+  .rv { max-width: 780px; margin: 0 auto; padding: 34px 16px 10px; }
+  .rv-title { text-align: center; font-size: 20px; letter-spacing: .02em; color: #2b2b2b; margin: 0 0 26px; }
+  .rv-item { display: grid; grid-template-columns: 42px 1fr; gap: 10px; margin-bottom: 22px; }
+  .rv-av { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; }
+  .rv-ini { display: grid; place-items: center; color: #fff; font-weight: 700; font-size: 15px; }
+  .rv-bubble { background: #f0f2f5; border-radius: 18px; padding: 10px 14px 12px; }
+  .rv-name { display: block; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-size: 15px; color: #050505; margin-bottom: 2px; }
+  .rv-bubble p { margin: 0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-size: 15px; line-height: 1.4; color: #050505; }
+  .rv-meta { display: flex; align-items: center; gap: 14px; padding: 6px 12px 0; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; font-weight: 600; color: #65676b; }
+  .rv-like { color: #1877f2; }
+  .rv-react { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; }
+  .rv-react svg { width: 34px; height: 17px; }
+  @media (min-width: 700px) { .rv-title { font-size: 26px; } .rv-item { grid-template-columns: 52px 1fr; } .rv-av { width: 52px; height: 52px; } .rv-bubble p, .rv-name { font-size: 17px; } }
+</style>
