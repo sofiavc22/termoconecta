@@ -3,8 +3,8 @@ import { Image } from 'astro:assets';
 import Base from './Base.astro';
 import logo from '../assets/logo.png';
 import { site } from '../config/site';
-interface Props { title: string; }
-const { title } = Astro.props;
+interface Props { title: string; hideNote?: boolean; }
+const { title, hideNote = false } = Astro.props;
 ---
 <Base>
   <header class="header"><div class="wrap header-in">
@@ -13,7 +13,7 @@ const { title } = Astro.props;
   </div></header>
   <main class="wrap narrow legal">
     <h1>{title}</h1>
-    <p class="todo">Texto de ejemplo. Revísalo y ajústalo a cómo opera tu negocio antes de publicar.</p>
+    {!hideNote && <p class="todo">Texto de ejemplo. Revísalo y ajústalo a cómo opera tu negocio antes de publicar.</p>}
     <slot />
     <p><a href="/">← Volver al inicio</a></p>
   </main>

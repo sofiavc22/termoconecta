@@ -3,13 +3,15 @@ import { site, bundles, defaultBundle, upsell, checkoutUrl } from '../config/sit
 const mxn = (n: number) =>
   new Intl.NumberFormat('es-MX', { style: 'currency', currency: 'MXN', minimumFractionDigits: 0, maximumFractionDigits: 2 }).format(n) + ' MXN';
 const free = upsell?.price === 0;
+const pk = import.meta.env.PUBLIC_STRIPE_PUBLISHABLE_KEY ?? '';
+const estados = ['Aguascalientes','Baja California','Baja California Sur','Campeche','Chiapas','Chihuahua','Ciudad de México','Coahuila','Colima','Durango','Estado de México','Guanajuato','Guerrero','Hidalgo','Jalisco','Michoacán','Morelos','Nayarit','Nuevo León','Oaxaca','Puebla','Querétaro','Quintana Roo','San Luis Potosí','Sinaloa','Sonora','Tabasco','Tamaulipas','Tlaxcala','Veracruz','Yucatán','Zacatecas'];
 const pct = upsell?.compareAt ? Math.round((1 - upsell.price / upsell.compareAt) * 100) : 0;
 ---
-<section class="co" id="paquetes"
+<section class="co" id="paquetes" data-pk={pk}
   data-wa={site.whatsapp} data-brand={site.name} data-checkout={checkoutUrl}
   data-bundles={JSON.stringify(bundles.map(({ id, name, price }) => ({ id, name, price })))}
   data-upsell={upsell ? JSON.stringify({ name: upsell.name, price: upsell.price }) : ''}>
-  <div class="co-box">
+  <form class="co-box" novalidate>
     <h2 class="co-step">PASO 1: ELIGE TU PAQUETE</h2>
 
     <div class="co-opts" role="radiogroup" aria-label="Paquetes">
@@ -63,44 +65,177 @@ const pct = upsell?.compareAt ? Math.round((1 - upsell.price / upsell.compareAt)
       </label>
     )}
 
+    <h2 class="co-step co-mt">PASO 2: DATOS DE CONTACTO</h2>
+    <input class="f" type="email" name="email" placeholder="Correo electrónico" autocomplete="email" required />
+
+    <h2 class="co-step co-mt">PASO 3: DIRECCIÓN DE ENVÍO</h2>
+    <div class="row2">
+      <input class="f" name="firstName" placeholder="Nombre" autocomplete="given-name" required />
+      <input class="f" name="lastName" placeholder="Apellidos" autocomplete="family-name" required />
+    </div>
+    <input class="f" name="street" placeholder="Calle y número" autocomplete="address-line1" required />
+    <input class="f" name="colonia" placeholder="Colonia" autocomplete="address-line2" required />
+    <div class="f f-fixed" aria-label="País">México <span class="f-note">(enviamos solo dentro de México)</span></div>
+    <div class="row3">
+      <input class="f" name="city" placeholder="Ciudad" autocomplete="address-level2" required />
+      <select class="f sel" name="state" autocomplete="address-level1" required>
+        <option value="" selected disabled>Estado</option>
+        {estados.map((e) => <option value={e}>{e}</option>)}
+      </select>
+      <input class="f" name="postalCode" placeholder="C.P." inputmode="numeric" maxlength="5" autocomplete="postal-code" required />
+    </div>
+    <div class="f phone">
+      <span class="flag" aria-hidden="true">🇲🇽</span><span class="cc">+52</span>
+      <input name="phone" type="tel" inputmode="tel" placeholder="Teléfono (10 dígitos)" autocomplete="tel-national" required />
+    </div>
+
+    <h2 class="co-step co-mt">PASO 4: MÉTODO DE PAGO</h2>
+    <p class="co-secure">Todas las transacciones son seguras y encriptadas.</p>
+    {pk
+      ? <div class="pay" data-pay><p class="pay-loading">Cargando métodos de pago…</p></div>
+      : <p class="pay-off">Pago en línea próximamente. Por ahora, al dar clic en comprar te atendemos por WhatsApp.</p>}
+
     <div class="co-total">
       <span>Total</span>
       <b data-total>—</b>
     </div>
     <p class="co-ship-note">🚚 Envío gratis por FedEx a todo México · Todos los precios en pesos mexicanos (MXN)</p>
-    <a class="btn full co-buy" data-buy href="#" target="_blank" rel="noopener">COMPRAR AHORA <span aria-hidden="true">→</span></a>
-  </div>
+    <p class="co-err" data-err role="alert" hidden></p>
+    <button class="btn full co-buy" data-buy type="submit">COMPLETAR COMPRA <span aria-hidden="true">→</span></button>
+  </form>
 </section>
 
 <script>
+  import { loadStripe, type Stripe, type StripeElements } from '@stripe/stripe-js';
+
   const root = document.querySelector<HTMLElement>('.co');
   if (root) {
+    const form = root.querySelector<HTMLFormElement>('form')!;
     const bundles = JSON.parse(root.dataset.bundles!) as { id: string; name: string; price: number }[];
     const up = root.dataset.upsell ? (JSON.parse(root.dataset.upsell) as { name: string; price: number }) : null;
     const fmt = (n: number) =>
       new Intl.NumberFormat('es-MX', { style: 'currency', currency: 'MXN', minimumFractionDigits: 0, maximumFractionDigits: 2 }).format(n);
     const totalEl = root.querySelector('[data-total]')!;
-    const buy = root.querySelector<HTMLAnchorElement>('[data-buy]')!;
-    const update = () => {
-      const id = root.querySelector<HTMLInputElement>('input[name=bundle]:checked')?.value;
+    const errEl = root.querySelector<HTMLElement>('[data-err]')!;
+    const buy = root.querySelector<HTMLButtonElement>('[data-buy]')!;
+
+    const state = () => {
+      const id = form.querySelector<HTMLInputElement>('input[name=bundle]:checked')?.value;
       const b = bundles.find((x) => x.id === id) ?? bundles[0];
-      const withUp = !!root.querySelector<HTMLInputElement>('input[name=upsell]')?.checked;
-      const total = b.price + (withUp && up ? up.price : 0);
-      totalEl.textContent = fmt(total) + ' MXN';
-      if (root.dataset.checkout) {
-        const u = new URL(root.dataset.checkout);
-        u.searchParams.set('paquete', b.id);
-        if (withUp) u.searchParams.set('extra', 'pistola');
-        buy.href = u.href;
-      } else {
-        const msg = `Hola, quiero comprar en ${root.dataset.brand}:\n• ${b.name} — ${fmt(b.price)} MXN` +
-          (withUp && up ? `\n• ${up.name} — ${up.price === 0 ? 'GRATIS (regalo)' : fmt(up.price) + ' MXN'}` : '') +
-          `\nTotal: ${fmt(total)} MXN (envío gratis por FedEx)`;
-        buy.href = `https://wa.me/${root.dataset.wa}?text=${encodeURIComponent(msg)}`;
-      }
+      const gift = !!form.querySelector<HTMLInputElement>('input[name=upsell]')?.checked;
+      const total = b.price + (gift && up ? up.price : 0);
+      return { b, gift, total };
     };
-    root.addEventListener('change', update);
+
+    // ── Stripe (solo si hay llave pública) ─────────────────────
+    let stripe: Stripe | null = null;
+    let elements: StripeElements | null = null;
+    const pk = root.dataset.pk;
+    const payBox = root.querySelector<HTMLElement>('[data-pay]');
+    if (pk && payBox) {
+      loadStripe(pk).then((s) => {
+        if (!s) return;
+        stripe = s;
+        elements = s.elements({
+          mode: 'payment',
+          currency: 'mxn',
+          amount: Math.round(state().total * 100),
+          locale: 'es-419',
+          appearance: {
+            theme: 'stripe',
+            variables: { colorPrimary: '#1a73e8', borderRadius: '6px', fontFamily: 'Open Sans, system-ui, sans-serif' },
+          },
+          fonts: [{ cssSrc: 'https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap' }],
+        });
+        payBox.innerHTML = '';
+        elements.create('payment', { layout: 'tabs' }).mount(payBox);
+      });
+    }
+
+    const update = () => {
+      const { total } = state();
+      totalEl.textContent = fmt(total) + ' MXN';
+      elements?.update({ amount: Math.round(total * 100) });
+    };
+    form.addEventListener('change', update);
     update();
+
+    const showErr = (msg: string) => { errEl.textContent = msg; errEl.hidden = !msg; };
+    const data = () => Object.fromEntries(new FormData(form)) as Record<string, string>;
+
+    const validate = () => {
+      const d = data();
+      const bad: string[] = [];
+      const req = ['email', 'firstName', 'lastName', 'street', 'colonia', 'city', 'state', 'postalCode', 'phone'];
+      req.forEach((k) => { if (!(d[k] ?? '').trim()) bad.push(k); });
+      if (d.email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email)) bad.push('email');
+      if (d.postalCode && !/^\d{5}$/.test(d.postalCode)) bad.push('postalCode');
+      if (d.phone && d.phone.replace(/\D/g, '').length !== 10) bad.push('phone');
+      form.querySelectorAll('.f').forEach((el) => el.classList.remove('bad'));
+      bad.forEach((k) => {
+        const el = form.querySelector(`[name=${k}]`);
+        (k === 'phone' ? el?.closest('.f') : el)?.classList.add('bad');
+      });
+      if (bad.length) {
+        form.querySelector<HTMLElement>(`[name=${bad[0]}]`)?.focus();
+        return 'Revisa los campos marcados en rojo.';
+      }
+      return '';
+    };
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      showErr('');
+      const v = validate();
+      if (v) return showErr(v);
+      const { b, gift, total } = state();
+      const d = data();
+
+      // Sin Stripe configurado: pedido por WhatsApp
+      if (!stripe || !elements) {
+        const msg = `Hola, quiero comprar en ${root.dataset.brand}:\n• ${b.name} — ${fmt(b.price)} MXN` +
+          (gift && up ? `\n• ${up.name} — ${up.price === 0 ? 'GRATIS (regalo)' : fmt(up.price) + ' MXN'}` : '') +
+          `\nTotal: ${fmt(total)} MXN (envío gratis por FedEx)` +
+          `\n\nEnviar a: ${d.firstName} ${d.lastName}, ${d.street}, ${d.colonia}, ${d.city}, ${d.state}, CP ${d.postalCode}. Tel ${d.phone}. ${d.email}`;
+        window.open(`https://wa.me/${root.dataset.wa}?text=${encodeURIComponent(msg)}`, '_blank');
+        return;
+      }
+
+      buy.disabled = true;
+      buy.textContent = 'Procesando…';
+      try {
+        const { error: submitError } = await elements.submit();
+        if (submitError) throw new Error(submitError.message);
+        const res = await fetch('/api/pago', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ ...d, bundle: b.id, gift }),
+        });
+        const out = await res.json();
+        if (!res.ok) throw new Error(out.error || 'No se pudo iniciar el pago.');
+        const { error } = await stripe.confirmPayment({
+          elements,
+          clientSecret: out.clientSecret,
+          confirmParams: {
+            return_url: new URL('/gracias', location.href).href,
+            receipt_email: d.email,
+            payment_method_data: {
+              billing_details: {
+                name: `${d.firstName} ${d.lastName}`,
+                email: d.email,
+                phone: `+52${d.phone.replace(/\D/g, '')}`,
+                address: { line1: d.street, line2: d.colonia, city: d.city, state: d.state, postal_code: d.postalCode, country: 'MX' },
+              },
+            },
+          },
+        });
+        if (error) throw new Error(error.message);
+      } catch (err) {
+        showErr((err as Error).message || 'Ocurrió un error. Intenta de nuevo.');
+        buy.disabled = false;
+        buy.innerHTML = 'COMPLETAR COMPRA <span aria-hidden="true">→</span>';
+      }
+    });
   }
 </script>
 
@@ -141,6 +276,31 @@ const pct = upsell?.compareAt ? Math.round((1 - upsell.price / upsell.compareAt)
   .up-price s { font-size: 17px; color: #888; }
   .up-save { background: #f00; color: #fff; font-weight: 700; font-size: 17px; padding: 3px 10px; border-radius: 4px; }
 
+  .co-mt { margin-top: 34px !important; }
+  .f {
+    display: block; width: 100%; height: 46px; border: 1px solid #c9c9d3; border-radius: 6px; background: #fff;
+    padding: 0 14px; font: inherit; font-size: 16px; color: #222; margin-bottom: 10px;
+  }
+  .f::placeholder, .phone input::placeholder { color: #9a9aa5; }
+  .f:focus, .phone:focus-within { outline: none; border-color: #1a73e8; box-shadow: 0 0 0 3px rgba(26,115,232,.15); }
+  .f.bad { border-color: #e00; background: #fff6f6; }
+  .sel { appearance: none; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M0 0h12L6 8z' fill='%23666'/%3E%3C/svg%3E") no-repeat right 14px center; padding-right: 34px; }
+  select.f:invalid { color: #9a9aa5; }
+  .f-fixed { display: flex; align-items: center; color: #222; }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .row3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0 10px; }
+  .row3 .f { padding: 0 10px; } .row3 .sel { padding-right: 28px; background-position: right 10px center; }
+  .f-note { color: #9a9aa5; font-size: 13px; margin-left: 6px; }
+  .phone { display: flex; align-items: center; gap: 8px; padding: 0 12px; }
+  .phone .flag { font-size: 18px; } .phone .cc { color: #222; }
+  .phone input { flex: 1; border: 0; outline: 0; font: inherit; font-size: 16px; height: 100%; min-width: 0; background: transparent; }
+  .co-secure { margin: -10px 5px 14px; font-size: 14px; color: #444; }
+  .pay { min-height: 120px; }
+  .pay-loading, .pay-off { font-size: 14px; color: #6a7280; margin: 0 5px; }
+  .pay-off { background: #f4f6f9; border-radius: 6px; padding: 12px 14px; }
+  .co-err { color: #c00; font-size: 14px; margin: 0 4px 10px; }
+  .co-buy { border: 0; cursor: pointer; }
+  .co-buy:disabled { opacity: .7; cursor: wait; }
   .co-total { display: flex; justify-content: space-between; align-items: baseline; margin: 20px 4px 2px; font-size: 16px; color: #2b2b2b; }
   .co-total b { font-size: 21px; }
   .co-ship-note { margin: 0 4px 14px; font-size: 13px; color: #6a7280; }

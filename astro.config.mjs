@@ -1,2 +1,8 @@
 import { defineConfig } from 'astro/config';
-export default defineConfig({ site: 'https://termoconecta.mx' });
+import vercel from '@astrojs/vercel';
+
+// Las páginas siguen siendo estáticas; solo /api/* corre en el servidor (prerender = false).
+export default defineConfig({
+  site: 'https://termoconecta.mx',
+  adapter: vercel(),
+});

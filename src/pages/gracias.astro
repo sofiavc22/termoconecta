@@ -1,0 +1,50 @@
+---
+import Legal from '../layouts/Legal.astro';
+import { site } from '../config/site';
+const pk = import.meta.env.PUBLIC_STRIPE_PUBLISHABLE_KEY ?? '';
+---
+<Legal title="Estado de tu pedido" hideNote>
+  <div class="ty" data-pk={pk} data-wa={site.whatsapp}>
+    <p class="ty-icon" data-icon>⏳</p>
+    <h2 data-title>Revisando tu pago…</h2>
+    <p data-msg>Un momento, por favor.</p>
+  </div>
+</Legal>
+
+<script>
+  import { loadStripe } from '@stripe/stripe-js';
+  const box = document.querySelector<HTMLElement>('.ty')!;
+  const set = (icon: string, title: string, msg: string) => {
+    box.querySelector('[data-icon]')!.textContent = icon;
+    box.querySelector('[data-title]')!.textContent = title;
+    box.querySelector('[data-msg]')!.textContent = msg;
+  };
+  const q = new URLSearchParams(location.search);
+  const secret = q.get('payment_intent_client_secret');
+  const wa = `https://wa.me/${box.dataset.wa}`;
+  (async () => {
+    if (!secret || !box.dataset.pk) return set('ℹ️', 'Sin pedido que mostrar', 'Si hiciste una compra y tienes dudas, escríbenos por WhatsApp.');
+    const stripe = await loadStripe(box.dataset.pk);
+    const res = await stripe?.retrievePaymentIntent(secret);
+    const pi = res?.paymentIntent;
+    switch (pi?.status) {
+      case 'succeeded':
+        set('✅', '¡Gracias por tu compra!', 'Tu pago fue confirmado. Te enviamos el recibo a tu correo y te mandaremos la guía de FedEx cuando salga tu paquete.');
+        break;
+      case 'processing':
+        set('⏳', 'Estamos procesando tu pago', 'Te avisaremos por correo en cuanto se confirme.');
+        break;
+      case 'requires_action':
+        set('🧾', 'Tu ficha de pago está lista', 'Si elegiste OXXO, paga tu ficha antes de la fecha límite. En cuanto se refleje el pago, enviamos tu pedido.');
+        break;
+      default:
+        set('⚠️', 'El pago no se completó', 'No se hizo ningún cargo. Puedes intentarlo de nuevo o escribirnos por WhatsApp: ' + wa);
+    }
+  })();
+</script>
+
+<style>
+  .ty { text-align: center; padding: 1rem 0 2rem; }
+  .ty-icon { font-size: 3rem; margin: 0; }
+  .ty h2 { margin: .5rem 0; }
+</style>
