@@ -42,15 +42,16 @@ export const gallery: { src: string; alt: string; video?: boolean; poster?: stri
   { src: '/productos/4-tabla.webp', alt: 'Tabla de colores, calibres y piezas por caja' },
 ];
 
-// Paso 1: paquetes. ⚠️ PRECIOS DE EJEMPLO en MXN, cámbialos por los tuyos.
+// Paso 1: paquetes. Precios en MXN convertidos de USD al tipo de cambio FIX
+// de Banxico del 3-dic-2026 (19.6127). Redondeados al peso.
 // `compareAt` = precio regular (se muestra tachado en rojo). Debe ser un precio
 // que de verdad hayas cobrado; si no tienes, pon null y no se muestra.
 // Todos incluyen envío gratis por FedEx.
 export const bundles = [
-  { id: 'kit50', name: 'Kit 50 pzas.', pieces: 50, price: 299, compareAt: 449 as number | null },
-  { id: 'kit100', name: 'Kit 100 pzas.', pieces: 100, price: 449, compareAt: 699 as number | null },
-  { id: 'kit250', name: 'Kit 250 pzas.', pieces: 250, price: 699, compareAt: 1099 as number | null },
-  { id: 'kit500', name: 'Kit 500 pzas.', pieces: 500, price: 999, compareAt: 1599 as number | null },
+  { id: 'kit50', name: 'Kit 50 pzas.', pieces: 50, price: 490, compareAt: 686 as number | null },
+  { id: 'kit100', name: 'Kit 100 pzas.', pieces: 100, price: 784, compareAt: 1177 as number | null },
+  { id: 'kit250', name: 'Kit 250 pzas.', pieces: 250, price: 1177, compareAt: 1961 as number | null },
+  { id: 'kit500', name: 'Kit 500 pzas.', pieces: 500, price: 1961, compareAt: 3922 as number | null },
 ];
 export const defaultBundle = 'kit500';
 
@@ -58,8 +59,8 @@ export const defaultBundle = 'kit500';
 export const upsell = {
   id: 'pistola',
   name: 'Pistola de Calor TermoConecta',
-  price: 299,
-  compareAt: 599 as number | null,
+  price: 588,
+  compareAt: 1177 as number | null,
   image: '', // ej. '/productos/pistola.webp' — vacío muestra un dibujo
 } as null | { id: string; name: string; price: number; compareAt: number | null; image: string };
 
