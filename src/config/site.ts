@@ -55,13 +55,13 @@ export const bundles = [
 ];
 export const defaultBundle = 'kit500';
 
-// Oferta adicional: se agrega a cualquier paquete. `compareAt` = su precio normal.
+// Regalo con cualquier paquete. price: 0 = GRATIS. `compareAt` = su precio normal.
 // null = no se muestra.
 export const upsell = {
   id: 'pistola',
   name: 'Pistola de Calor TermoConecta',
-  price: 9,
-  compareAt: 589 as number | null,
+  price: 0,
+  compareAt: 199 as number | null,
   image: '/productos/pistola.webp',
 } as null | { id: string; name: string; price: number; compareAt: number | null; image: string };
 

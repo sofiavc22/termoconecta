@@ -2,6 +2,7 @@
 import { site, bundles, defaultBundle, upsell, checkoutUrl } from '../config/site';
 const mxn = (n: number) =>
   new Intl.NumberFormat('es-MX', { style: 'currency', currency: 'MXN', minimumFractionDigits: 0, maximumFractionDigits: 2 }).format(n) + ' MXN';
+const free = upsell?.price === 0;
 const pct = upsell?.compareAt ? Math.round((1 - upsell.price / upsell.compareAt) * 100) : 0;
 ---
 <section class="co" id="paquetes"
@@ -32,7 +33,7 @@ const pct = upsell?.compareAt ? Math.round((1 - upsell.price / upsell.compareAt)
         <span class="up-head">
           <input type="checkbox" name="upsell" value={upsell.id} />
           <span class="up-check" aria-hidden="true"></span>
-          <span class="up-title">Sí, quiero la {upsell.name} por SOLO {mxn(upsell.price)}</span>
+          <span class="up-title">Sí, quiero la {upsell.name} {free ? 'GRATIS' : `por SOLO ${mxn(upsell.price)}`}</span>
         </span>
         <span class="up-body">
           {upsell.image
@@ -48,14 +49,18 @@ const pct = upsell?.compareAt ? Math.round((1 - upsell.price / upsell.compareAt)
               </svg>
             )}
           <span class="up-text">
-            <mark>¡OFERTA ÚNICA!</mark> Agrégala a cualquier paquete por solo {mxn(upsell.price)}. ¿Necesitas con qué calentar tus conectores? Nuestra pistola de calor de 300 W da{' '}
+            <mark>¡REGALO!</mark>{' '}
+            {free
+              ? <>Su precio normal es de {mxn(upsell.compareAt ?? 0)}, pero <b>te la regalamos en la compra de cualquier paquete</b>.</>
+              : <>Agrégala a cualquier paquete por solo {mxn(upsell.price)}.</>}
+            {' '}¿Necesitas con qué calentar tus conectores? Nuestra pistola de calor de 300 W da{' '}
             <b>calor parejo para sellar perfecto sin quemar el tubo</b>. Ligera, portátil e ideal para un acabado profesional.
           </span>
         </span>
         <span class="up-price">
-          <b>{mxn(upsell.price)}</b>
+          <b>{free ? 'GRATIS' : mxn(upsell.price)}</b>
           {upsell.compareAt && <s>{mxn(upsell.compareAt)}</s>}
-          {pct > 0 && <span class="up-save">AHORRA {pct}%</span>}
+          {free ? <span class="up-save">AHORRA 100%</span> : pct > 0 && <span class="up-save">AHORRA {pct}%</span>}
         </span>
       </label>
     )}
@@ -91,7 +96,7 @@ const pct = upsell?.compareAt ? Math.round((1 - upsell.price / upsell.compareAt)
         buy.href = u.href;
       } else {
         const msg = `Hola, quiero comprar en ${root.dataset.brand}:\n• ${b.name} — ${fmt(b.price)} MXN` +
-          (withUp && up ? `\n• ${up.name} — ${fmt(up.price)} MXN` : '') +
+          (withUp && up ? `\n• ${up.name} — ${up.price === 0 ? 'GRATIS (regalo)' : fmt(up.price) + ' MXN'}` : '') +
           `\nTotal: ${fmt(total)} MXN (envío gratis por FedEx)`;
         buy.href = `https://wa.me/${root.dataset.wa}?text=${encodeURIComponent(msg)}`;
       }
