@@ -1,7 +1,7 @@
 ---
 import { site, bundles, defaultBundle, upsell, checkoutUrl } from '../config/site';
 const mxn = (n: number) =>
-  new Intl.NumberFormat('es-MX', { style: 'currency', currency: 'MXN', minimumFractionDigits: 0, maximumFractionDigits: 2 }).format(n);
+  new Intl.NumberFormat('es-MX', { style: 'currency', currency: 'MXN', minimumFractionDigits: 0, maximumFractionDigits: 2 }).format(n) + ' MXN';
 const pct = upsell?.compareAt ? Math.round((1 - upsell.price / upsell.compareAt) * 100) : 0;
 ---
 <section class="co" id="paquetes"
@@ -64,7 +64,7 @@ const pct = upsell?.compareAt ? Math.round((1 - upsell.price / upsell.compareAt)
       <span>Total</span>
       <b data-total>—</b>
     </div>
-    <p class="co-ship-note">🚚 Envío gratis por FedEx a todo México</p>
+    <p class="co-ship-note">🚚 Envío gratis por FedEx a todo México · Todos los precios en pesos mexicanos (MXN)</p>
     <a class="btn full co-buy" data-buy href="#" target="_blank" rel="noopener">COMPRAR AHORA <span aria-hidden="true">→</span></a>
   </div>
 </section>
@@ -90,8 +90,8 @@ const pct = upsell?.compareAt ? Math.round((1 - upsell.price / upsell.compareAt)
         if (withUp) u.searchParams.set('extra', 'pistola');
         buy.href = u.href;
       } else {
-        const msg = `Hola, quiero comprar en ${root.dataset.brand}:\n• ${b.name} — ${fmt(b.price)}` +
-          (withUp && up ? `\n• ${up.name} — ${fmt(up.price)}` : '') +
+        const msg = `Hola, quiero comprar en ${root.dataset.brand}:\n• ${b.name} — ${fmt(b.price)} MXN` +
+          (withUp && up ? `\n• ${up.name} — ${fmt(up.price)} MXN` : '') +
           `\nTotal: ${fmt(total)} MXN (envío gratis por FedEx)`;
         buy.href = `https://wa.me/${root.dataset.wa}?text=${encodeURIComponent(msg)}`;
       }
