@@ -326,6 +326,12 @@ const wa = `https://wa.me/${site.whatsapp}`;
       };
       tick();
     }
+    // Videos: forzar reproducción automática (y reintentar al primer toque/scroll)
+    const vids = [...document.querySelectorAll<HTMLVideoElement>('.g-slide video')];
+    const playAll = () => vids.forEach((v) => { v.muted = true; v.play().catch(() => {}); });
+    playAll();
+    ['touchstart', 'scroll', 'click'].forEach((ev) =>
+      window.addEventListener(ev, playAll, { once: true, passive: true, capture: true }));
     // Galería
     const track = document.querySelector<HTMLElement>('[data-track]');
     if (track) {
