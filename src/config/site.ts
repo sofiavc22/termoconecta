@@ -20,7 +20,7 @@ export const site = {
   horario: 'Lun a Vie, 9:00 a 18:00 (hora del centro)',
 
   // Calificación REAL de tu tienda. Mientras sea null, la fila no se muestra.
-  // Ejemplo: { value: 4.8, count: 1250, source: 'TIKTOK SHOP' }
+  // Ejemplo: { value: 4.8, count: 1250, source: 'FACEBOOK' }
   rating: null as null | { value: number; count: number; source: string },
 
   // Promoción de la franja roja. ⚠️ Pon la fecha REAL en que termina tu promo.
