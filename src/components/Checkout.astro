@@ -1,0 +1,153 @@
+---
+import { site, bundles, defaultBundle, upsell, checkoutUrl } from '../config/site';
+const mxn = (n: number) =>
+  new Intl.NumberFormat('es-MX', { style: 'currency', currency: 'MXN', minimumFractionDigits: 0, maximumFractionDigits: 2 }).format(n);
+const pct = upsell?.compareAt ? Math.round((1 - upsell.price / upsell.compareAt) * 100) : 0;
+---
+<section class="co" id="paquetes"
+  data-wa={site.whatsapp} data-brand={site.name} data-checkout={checkoutUrl}
+  data-bundles={JSON.stringify(bundles.map(({ id, name, price }) => ({ id, name, price })))}
+  data-upsell={upsell ? JSON.stringify({ name: upsell.name, price: upsell.price }) : ''}>
+  <div class="co-box">
+    <h2 class="co-step">PASO 1: ELIGE TU PAQUETE</h2>
+
+    <div class="co-opts" role="radiogroup" aria-label="Paquetes">
+      {bundles.map((b) => (
+        <label class="co-opt">
+          <input type="radio" name="bundle" value={b.id} checked={b.id === defaultBundle} />
+          <span class="co-radio" aria-hidden="true"></span>
+          <img src="/productos/kit-thumb.webp" alt="" width="60" height="60" loading="lazy" />
+          <span class="co-name">{b.name}</span>
+          <span class="co-prices">
+            {b.compareAt && <s class="co-reg">Reg {mxn(b.compareAt)}</s>}
+            <b class="co-price">{mxn(b.price)}</b>
+            <span class="co-ship">+Envío gratis FedEx</span>
+          </span>
+        </label>
+      ))}
+    </div>
+
+    {upsell && (
+      <label class="up">
+        <span class="up-head">
+          <input type="checkbox" name="upsell" value={upsell.id} />
+          <span class="up-check" aria-hidden="true"></span>
+          <span class="up-title">Sí, quiero la {upsell.name} por SOLO {mxn(upsell.price)}</span>
+        </span>
+        <span class="up-body">
+          {upsell.image
+            ? <img class="up-img" src={upsell.image} alt={upsell.name} loading="lazy" />
+            : (
+              <svg class="up-img" viewBox="0 0 200 130" aria-hidden="true">
+                <rect x="40" y="18" width="120" height="44" rx="20" fill="#1b1f27" />
+                <rect x="150" y="26" width="38" height="28" rx="6" fill="#9aa5b4" />
+                <rect x="184" y="30" width="10" height="20" rx="3" fill="#6b7685" />
+                <path d="M70 58 L60 118 Q60 124 66 124 L92 124 Q98 124 99 118 L106 58 Z" fill="#1b1f27" />
+                <rect x="88" y="66" width="10" height="22" rx="4" fill="#FF5A1F" />
+                <rect x="52" y="28" width="60" height="8" rx="4" fill="#FF5A1F" />
+              </svg>
+            )}
+          <span class="up-text">
+            <mark>¡OFERTA ÚNICA!</mark> ¿Necesitas con qué calentar tus conectores? Agrega nuestra pistola de calor de precisión:{' '}
+            <b>calor parejo para sellar perfecto sin quemar el tubo</b>. Ligera, potente e ideal para un acabado profesional.
+          </span>
+        </span>
+        <span class="up-price">
+          <b>{mxn(upsell.price)}</b>
+          {upsell.compareAt && <s>{mxn(upsell.compareAt)}</s>}
+          {pct > 0 && <span class="up-save">AHORRA {pct}%</span>}
+        </span>
+      </label>
+    )}
+
+    <div class="co-total">
+      <span>Total</span>
+      <b data-total>—</b>
+    </div>
+    <p class="co-ship-note">🚚 Envío gratis por FedEx a todo México</p>
+    <a class="btn full co-buy" data-buy href="#" target="_blank" rel="noopener">COMPRAR AHORA <span aria-hidden="true">→</span></a>
+  </div>
+</section>
+
+<script>
+  const root = document.querySelector<HTMLElement>('.co');
+  if (root) {
+    const bundles = JSON.parse(root.dataset.bundles!) as { id: string; name: string; price: number }[];
+    const up = root.dataset.upsell ? (JSON.parse(root.dataset.upsell) as { name: string; price: number }) : null;
+    const fmt = (n: number) =>
+      new Intl.NumberFormat('es-MX', { style: 'currency', currency: 'MXN', minimumFractionDigits: 0, maximumFractionDigits: 2 }).format(n);
+    const totalEl = root.querySelector('[data-total]')!;
+    const buy = root.querySelector<HTMLAnchorElement>('[data-buy]')!;
+    const update = () => {
+      const id = root.querySelector<HTMLInputElement>('input[name=bundle]:checked')?.value;
+      const b = bundles.find((x) => x.id === id) ?? bundles[0];
+      const withUp = !!root.querySelector<HTMLInputElement>('input[name=upsell]')?.checked;
+      const total = b.price + (withUp && up ? up.price : 0);
+      totalEl.textContent = fmt(total) + ' MXN';
+      if (root.dataset.checkout) {
+        const u = new URL(root.dataset.checkout);
+        u.searchParams.set('paquete', b.id);
+        if (withUp) u.searchParams.set('extra', 'pistola');
+        buy.href = u.href;
+      } else {
+        const msg = `Hola, quiero comprar en ${root.dataset.brand}:\n• ${b.name} — ${fmt(b.price)}` +
+          (withUp && up ? `\n• ${up.name} — ${fmt(up.price)}` : '') +
+          `\nTotal: ${fmt(total)} MXN (envío gratis por FedEx)`;
+        buy.href = `https://wa.me/${root.dataset.wa}?text=${encodeURIComponent(msg)}`;
+      }
+    };
+    root.addEventListener('change', update);
+    update();
+  }
+</script>
+
+<style>
+  .co { max-width: 780px; margin: 0 auto; padding: 22px 10px 8px; }
+  .co-box { border: 1px solid #cfcfcf; padding: 22px 11px 24px; background: #fff; }
+  .co-step { font-size: 17px; font-weight: 700; letter-spacing: .01em; color: #2b2b2b; margin: 4px 5px 18px; }
+  .co-opts { display: grid; gap: 7px; }
+  .co-opt {
+    position: relative; display: grid; grid-template-columns: 22px 62px 1fr auto; align-items: center; gap: 10px;
+    border: 1px solid #c9c9d3; border-radius: 12px; padding: 10px 11px 10px 10px; cursor: pointer; background: #fff;
+  }
+  .co-opt input { position: absolute; opacity: 0; pointer-events: none; }
+  .co-opt:has(input:checked) { border: 2px solid #111; padding: 9px 10px 9px 9px; background: #fffef9; }
+  .co-radio { width: 20px; height: 20px; border-radius: 50%; border: 2px solid #777; display: block; }
+  .co-opt:has(input:checked) .co-radio { border: 6px solid #1a73e8; }
+  .co-opt input:focus-visible ~ .co-radio { outline: 2px solid #1a73e8; outline-offset: 2px; }
+  .co-opt img { width: 62px; height: 62px; object-fit: contain; }
+  .co-name { font-weight: 700; font-size: 15px; color: #111; }
+  .co-prices { display: grid; justify-items: end; line-height: 1.35; text-align: right; }
+  .co-reg { color: #e00; font-weight: 700; font-size: 14px; text-decoration-thickness: 2px; }
+  .co-price { font-size: 15px; color: #111; }
+  .co-ship { font-size: 13px; color: #111; white-space: nowrap; }
+
+  .up { display: block; margin-top: 16px; border: 2px dashed #222; border-radius: 6px; background: #f8f6e1; padding: 16px 14px 18px; cursor: pointer; }
+  .up-head { display: grid; grid-template-columns: 24px 1fr; gap: 14px; align-items: center; padding: 0 0 0 16px; }
+  .up-head input { position: absolute; opacity: 0; pointer-events: none; }
+  .up-check { width: 20px; height: 20px; border: 1.5px solid #777; border-radius: 4px; background: #fff; display: grid; place-items: center; }
+  .up:has(input:checked) .up-check { background: #1a73e8; border-color: #1a73e8; }
+  .up:has(input:checked) .up-check::after { content: '✓'; color: #fff; font-size: 14px; font-weight: 700; }
+  .up-title { color: #0a8a0a; font-weight: 700; font-size: 17px; line-height: 1.3; }
+  .up-body { display: block; margin-top: 14px; font-size: 13.5px; line-height: 1.5; color: #6a7280; }
+  .up-img { float: left; width: 118px; height: auto; margin: 2px 14px 4px 0; }
+  .up-text mark { background: #e6f7e0; color: #e00; font-weight: 700; padding: 0 2px; }
+  .up-text b { color: #555d6b; }
+  .up-price { clear: both; display: flex; align-items: center; gap: 12px; padding-top: 14px; }
+  .up-price b { font-size: 18px; color: #111; }
+  .up-price s { font-size: 17px; color: #888; }
+  .up-save { background: #f00; color: #fff; font-weight: 700; font-size: 17px; padding: 3px 10px; border-radius: 4px; }
+
+  .co-total { display: flex; justify-content: space-between; align-items: baseline; margin: 20px 4px 2px; font-size: 16px; color: #2b2b2b; }
+  .co-total b { font-size: 21px; }
+  .co-ship-note { margin: 0 4px 14px; font-size: 13px; color: #6a7280; }
+
+  @media (min-width: 700px) {
+    .co-step { font-size: 22px; }
+    .co-opt { grid-template-columns: 24px 80px 1fr auto; padding: 12px 18px; }
+    .co-opt img { width: 80px; height: 80px; }
+    .co-name, .co-price { font-size: 17px; }
+    .up-title { font-size: 20px; }
+    .up-body { font-size: 15px; }
+  }
+</style>

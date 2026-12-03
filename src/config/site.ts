@@ -42,40 +42,29 @@ export const gallery: { src: string; alt: string; video?: boolean; poster?: stri
   { src: '/productos/4-tabla.webp', alt: 'Tabla de colores, calibres y piezas por caja' },
 ];
 
-// Paquetes. `checkoutUrl` = link de pago (Shopify, Mercado Pago, Stripe…).
-// Si lo dejas vacío, el botón abre WhatsApp con el pedido ya escrito.
+// Paso 1: paquetes. ⚠️ PRECIOS DE EJEMPLO en MXN, cámbialos por los tuyos.
+// `compareAt` = precio regular (se muestra tachado en rojo). Debe ser un precio
+// que de verdad hayas cobrado; si no tienes, pon null y no se muestra.
+// Todos incluyen envío gratis por FedEx.
 export const bundles = [
-  {
-    id: 'basico',
-    name: 'Kit Básico',
-    pieces: 50,
-    price: 299,
-    compareAt: null as number | null, // precio anterior real, o null
-    perks: ['50 conectores en 4 calibres', 'Estuche organizador'],
-    badge: '',
-    checkoutUrl: '',
-  },
-  {
-    id: 'taller',
-    name: 'Kit Taller',
-    pieces: 150,
-    price: 549,
-    compareAt: null as number | null,
-    perks: ['150 conectores en 4 calibres', 'Estuche organizador', 'Envío prioritario'],
-    badge: 'MÁS VENDIDO',
-    checkoutUrl: '',
-  },
-  {
-    id: 'pro',
-    name: 'Kit Pro + Pistola',
-    pieces: 300,
-    price: 999,
-    compareAt: null as number | null,
-    perks: ['300 conectores en 4 calibres', 'Pistola de calor', 'Estuche organizador', 'Envío prioritario'],
-    badge: 'MEJOR VALOR',
-    checkoutUrl: '',
-  },
+  { id: 'kit50', name: 'Kit 50 pzas.', pieces: 50, price: 299, compareAt: 449 as number | null },
+  { id: 'kit100', name: 'Kit 100 pzas.', pieces: 100, price: 449, compareAt: 699 as number | null },
+  { id: 'kit250', name: 'Kit 250 pzas.', pieces: 250, price: 699, compareAt: 1099 as number | null },
+  { id: 'kit500', name: 'Kit 500 pzas.', pieces: 500, price: 999, compareAt: 1599 as number | null },
 ];
+export const defaultBundle = 'kit500';
+
+// Oferta adicional (casilla debajo de los paquetes). null = no se muestra.
+export const upsell = {
+  id: 'pistola',
+  name: 'Pistola de Calor TermoConecta',
+  price: 299,
+  compareAt: 599 as number | null,
+  image: '', // ej. '/productos/pistola.webp' — vacío muestra un dibujo
+} as null | { id: string; name: string; price: number; compareAt: number | null; image: string };
+
+// Link de pago. Vacío = el botón abre WhatsApp con el pedido ya escrito.
+export const checkoutUrl = '';
 
 // Guía de calibres. ⚠️ Verifica que coincida con tu producto.
 export const sizes = [
