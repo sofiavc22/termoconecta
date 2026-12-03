@@ -101,7 +101,37 @@ const pct = upsell?.compareAt ? Math.round((1 - upsell.price / upsell.compareAt)
     </div>
     <p class="co-ship-note">🚚 Envío gratis por FedEx a todo México · Todos los precios en pesos mexicanos (MXN)</p>
     <p class="co-err" data-err role="alert" hidden></p>
-    <button class="btn full co-buy" data-buy type="submit">COMPLETAR COMPRA <span aria-hidden="true">→</span></button>
+    <button class="co-buy" data-buy type="submit">
+      <span class="co-buy-main">COMPLETAR COMPRA</span>
+      <span class="co-buy-sub">¡PRUÉBALO SIN RIESGO! GARANTÍA DE 30 DÍAS</span>
+    </button>
+
+    <div class="pm" aria-label="Formas de pago aceptadas">
+      <svg viewBox="0 0 64 24" aria-label="Visa"><text x="32" y="19" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-style="italic" font-size="19" fill="#1a1f71">VISA</text></svg>
+      <svg viewBox="0 0 64 40" aria-label="Mastercard"><circle cx="24" cy="20" r="15" fill="#eb001b"/><circle cx="40" cy="20" r="15" fill="#f79e1b" fill-opacity=".9"/><path d="M32 7.3a15 15 0 0 1 0 25.4 15 15 0 0 1 0-25.4Z" fill="#ff5f00"/></svg>
+      <svg viewBox="0 0 64 40" aria-label="American Express"><rect width="64" height="40" rx="4" fill="#1f72cd"/><text x="32" y="18" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="10" fill="#fff">AMERICAN</text><text x="32" y="30" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="10" fill="#fff">EXPRESS</text></svg>
+      <svg viewBox="0 0 64 40" aria-label="OXXO"><rect width="64" height="40" rx="4" fill="#e30613"/><rect x="0" y="8" width="64" height="24" fill="#ffd200"/><rect x="0" y="10" width="64" height="20" fill="#e30613"/><text x="32" y="26" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="15" fill="#fff">OXXO</text></svg>
+    </div>
+    <p class="ssl"><span aria-hidden="true">🔒</span> Pago seguro con encriptación SSL de 256 bits</p>
+
+    <div class="gar">
+      <svg class="seal" viewBox="0 0 200 200" aria-hidden="true">
+        <defs>
+          <radialGradient id="gold" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#fff3b0"/><stop offset=".55" stop-color="#f2c230"/><stop offset="1" stop-color="#b8860b"/></radialGradient>
+          <path id="arcTop" d="M40 100 A60 60 0 0 1 160 100"/>
+          <path id="arcBot" d="M36 100 A64 64 0 0 0 164 100"/>
+        </defs>
+        <polygon fill="url(#gold)" points={Array.from({ length: 48 }, (_, i) => { const r = i % 2 ? 86 : 98; const a = (i * Math.PI) / 24; return `${100 + r * Math.cos(a)},${100 + r * Math.sin(a)}`; }).join(' ')} />
+        <circle cx="100" cy="100" r="74" fill="#2b2b2b" stroke="#f2c230" stroke-width="4"/>
+        <circle cx="100" cy="100" r="44" fill="url(#gold)"/>
+        <text font-family="Open Sans, sans-serif" font-weight="700" font-size="17" fill="#fff" letter-spacing="1"><textPath href="#arcTop" startOffset="50%" text-anchor="middle">GARANTÍA</textPath></text>
+        <text font-family="Open Sans, sans-serif" font-weight="700" font-size="15" fill="#fff" letter-spacing="1"><textPath href="#arcBot" startOffset="50%" text-anchor="middle">TOTAL</textPath></text>
+        <text x="100" y="108" text-anchor="middle" font-family="Open Sans, sans-serif" font-weight="800" font-size="40" fill="#2b2b2b">30</text>
+        <text x="100" y="128" text-anchor="middle" font-family="Open Sans, sans-serif" font-weight="700" font-size="14" fill="#2b2b2b">DÍAS</text>
+      </svg>
+      <h3>GARANTÍA DE REEMBOLSO DE 30 DÍAS</h3>
+      <p>Si no quedas satisfecho con TermoConecta, tienes 30 días de garantía en todas tus compras. Solo contacta a nuestro servicio al cliente para un reembolso completo o un reemplazo.</p>
+    </div>
   </form>
 </section>
 
@@ -118,6 +148,7 @@ const pct = upsell?.compareAt ? Math.round((1 - upsell.price / upsell.compareAt)
     const totalEl = root.querySelector('[data-total]')!;
     const errEl = root.querySelector<HTMLElement>('[data-err]')!;
     const buy = root.querySelector<HTMLButtonElement>('[data-buy]')!;
+    const buyHTML = buy.innerHTML;
 
     const state = () => {
       const id = form.querySelector<HTMLInputElement>('input[name=bundle]:checked')?.value;
@@ -202,7 +233,7 @@ const pct = upsell?.compareAt ? Math.round((1 - upsell.price / upsell.compareAt)
       }
 
       buy.disabled = true;
-      buy.textContent = 'Procesando…';
+      buy.innerHTML = '<span class="co-buy-main">PROCESANDO…</span>';
       try {
         const { error: submitError } = await elements.submit();
         if (submitError) throw new Error(submitError.message);
@@ -233,7 +264,7 @@ const pct = upsell?.compareAt ? Math.round((1 - upsell.price / upsell.compareAt)
       } catch (err) {
         showErr((err as Error).message || 'Ocurrió un error. Intenta de nuevo.');
         buy.disabled = false;
-        buy.innerHTML = 'COMPLETAR COMPRA <span aria-hidden="true">→</span>';
+        buy.innerHTML = buyHTML;
       }
     });
   }
@@ -299,8 +330,22 @@ const pct = upsell?.compareAt ? Math.round((1 - upsell.price / upsell.compareAt)
   .pay-loading, .pay-off { font-size: 14px; color: #6a7280; margin: 0 5px; }
   .pay-off { background: #f4f6f9; border-radius: 6px; padding: 12px 14px; }
   .co-err { color: #c00; font-size: 14px; margin: 0 4px 10px; }
-  .co-buy { border: 0; cursor: pointer; }
-  .co-buy:disabled { opacity: .7; cursor: wait; }
+  .co-buy {
+    display: block; width: 100%; border: 0; border-radius: 4px; cursor: pointer; background: #6fc27f; color: #fff;
+    font-family: inherit; padding: 16px 10px 15px; text-align: center; box-shadow: 0 1px 2px rgba(0,0,0,.12); transition: background .15s;
+  }
+  .co-buy:hover { background: #5db66e; }
+  .co-buy:disabled { opacity: .75; cursor: wait; }
+  .co-buy-main { display: block; font-weight: 700; font-size: 24px; letter-spacing: .01em; line-height: 1.15; }
+  .co-buy-sub { display: block; font-weight: 700; font-size: 11.5px; margin-top: 6px; letter-spacing: .01em; }
+  .pm { display: flex; justify-content: center; align-items: center; gap: 22px; margin: 20px 0 10px; }
+  .pm svg { height: 30px; width: auto; }
+  .ssl { text-align: center; font-size: 15px; color: #333; margin: 6px 0 18px; }
+  .gar { text-align: center; border-bottom: 1px solid #d5d5d5; padding-bottom: 18px; }
+  .gar .seal { width: 120px; height: 120px; display: block; margin: 0 auto 14px; filter: drop-shadow(0 2px 3px rgba(0,0,0,.2)); }
+  .gar h3 { font-size: 17px; color: #2b2b2b; margin: 0 0 10px; }
+  .gar p { font-size: 14.5px; color: #333; line-height: 1.5; margin: 0; }
+  @media (min-width: 700px) { .co-buy-main { font-size: 30px; } .co-buy-sub { font-size: 14px; } .gar h3 { font-size: 24px; } .gar p { font-size: 16px; } }
   .co-total { display: flex; justify-content: space-between; align-items: baseline; margin: 20px 4px 2px; font-size: 16px; color: #2b2b2b; }
   .co-total b { font-size: 21px; }
   .co-ship-note { margin: 0 4px 14px; font-size: 13px; color: #6a7280; }
