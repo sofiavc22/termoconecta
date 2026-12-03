@@ -87,7 +87,7 @@ const wa = `https://wa.me/${site.whatsapp}`;
               </div>
             ))}
       </div>
-      <button class="g-arrow prev" data-prev aria-label="Imagen anterior">‹</button>
+      <button class="g-arrow prev" data-prev aria-label="Imagen anterior" hidden>‹</button>
       <button class="g-arrow next" data-next aria-label="Imagen siguiente">›</button>
     </div>
     <div class="thumbs" data-thumbs>
@@ -332,7 +332,8 @@ const wa = `https://wa.me/${site.whatsapp}`;
       const n = thumbs.length;
       const cur = () => Math.round(track.scrollLeft / track.clientWidth);
       const go = (i: number) => track.scrollTo({ left: ((i + n) % n) * track.clientWidth, behavior: 'smooth' });
-      document.querySelector('[data-prev]')!.addEventListener('click', () => go(cur() - 1));
+      const prev = document.querySelector<HTMLButtonElement>('[data-prev]')!;
+      prev.addEventListener('click', () => go(cur() - 1));
       document.querySelector('[data-next]')!.addEventListener('click', () => go(cur() + 1));
       thumbs.forEach((t, i) => t.addEventListener('click', () => go(i)));
       let raf = 0;
@@ -341,6 +342,7 @@ const wa = `https://wa.me/${site.whatsapp}`;
         raf = requestAnimationFrame(() => {
           const c = cur();
           thumbs.forEach((t, i) => t.classList.toggle('on', i === c));
+          prev.hidden = c === 0;
           thumbs[c]?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
         });
       });
