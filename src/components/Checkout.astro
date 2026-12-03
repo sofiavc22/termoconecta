@@ -51,10 +51,8 @@ const pct = upsell?.compareAt ? Math.round((1 - upsell.price / upsell.compareAt)
           <span class="up-text">
             <mark>¡REGALO!</mark>{' '}
             {free
-              ? <>Su precio normal es de {mxn(upsell.compareAt ?? 0)}, pero <b>te la regalamos en la compra de cualquier paquete</b>.</>
-              : <>Agrégala a cualquier paquete por solo {mxn(upsell.price)}.</>}
-            {' '}¿Necesitas con qué calentar tus conectores? Nuestra pistola de calor de 300 W da{' '}
-            <b>calor parejo para sellar perfecto sin quemar el tubo</b>. Ligera, portátil e ideal para un acabado profesional.
+              ? <>Precio normal {mxn(upsell.compareAt ?? 0)}. <b>Te la regalamos con cualquier paquete.</b> Pistola de 300 W para sellar parejo sin quemar el tubo.</>
+              : <>Agrégala a cualquier paquete por solo {mxn(upsell.price)}. Pistola de 300 W para sellar parejo sin quemar el tubo.</>}
           </span>
         </span>
         <span class="up-price">
