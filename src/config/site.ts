@@ -21,7 +21,7 @@ export const site = {
 
   // Calificación REAL de tu tienda. Mientras sea null, la fila no se muestra.
   // Ejemplo: { value: 4.8, count: 1250, source: 'FACEBOOK' }
-  rating: null as null | { value: number; count: number; source: string },
+  rating: { value: 4.8, count: 1399, source: 'FACEBOOK' } as null | { value: number; count: number; source: string },
 
   // Promoción de la franja roja. ⚠️ Pon la fecha REAL en que termina tu promo.
   // Al llegar a cero, el contador desaparece solo.
