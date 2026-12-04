@@ -72,7 +72,12 @@ export const upsell = {
 export const checkoutUrl = '';
 
 // Página de venta (/): galería propia. Vacía = usa la misma del checkout.
-export const landingGallery: { src: string; alt: string; video?: boolean; poster?: string }[] = [];
+export const landingGallery: { src: string; alt: string; video?: boolean; poster?: string }[] = [
+  { src: '/venta/1-organizador.webp', alt: 'Organizador TermoConecta de 500 piezas: soldadura de alta pureza, protección IP67 y certificación CE' },
+  { src: '/productos/video-sellado.mp4', poster: '/productos/video-sellado.jpg', video: true, alt: 'Video: conector TermoConecta sellándose con calor' },
+  { src: '/venta/3-disenado.webp', alt: 'Diseñado para reparaciones reales: núcleo de soldadura, tubo de poliolefina y adhesivo IP67' },
+  { src: '/venta/4-pasos.webp', alt: 'TermoConecta en 3 pasos fáciles: colócalo, aplica calor y listo' },
+];
 
 // Guía de calibres. ⚠️ Verifica que coincida con tu producto.
 export const sizes = [
