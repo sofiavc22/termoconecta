@@ -80,6 +80,12 @@ export const landingGallery: { src: string; alt: string; video?: boolean; poster
   { src: '/venta/5-taller.webp', alt: 'Reseña de Alexis C. con el kit TermoConecta en el taller' },
 ];
 
+// Testimonios en video de la página de venta. Vacío = la sección no se muestra.
+// origin: de dónde es el cliente (ej. 'EE.UU.' para tu tienda de Estados Unidos, 'México').
+export const videoReviews: {
+  video: string; poster?: string; title: string; text: string; name: string; origin: string; stars?: number;
+}[] = [];
+
 // Guía de calibres. ⚠️ Verifica que coincida con tu producto.
 export const sizes = [
   { color: '#F4F4F4', name: 'Blanco', awg: '26–24 AWG', mm: '0.1–0.2 mm²', uso: 'Sensores, señales, LEDs' },

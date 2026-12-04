@@ -1,0 +1,72 @@
+---
+import { site, videoReviews } from '../../config/site';
+const r = site.rating;
+---
+{videoReviews.length > 0 && (
+  <section class="vr">
+    {r && (
+      <p class="vr-rating">
+        <span class="vr-stars" aria-hidden="true">
+          {Array.from({ length: 5 }, (_, i) => <i style={`--f:${Math.max(0, Math.min(1, r.value - i)) * 100}%`}>★</i>)}
+        </span>
+        <span>Calificación <b>{r.value}</b> con <b>{r.count.toLocaleString('es-MX')}</b> reseñas en Facebook</span>
+      </p>
+    )}
+    <h2 class="vr-title">La gente habla de <span>{site.name}</span></h2>
+
+    <div class="vr-track">
+      {videoReviews.map((v) => (
+        <article class="vr-card">
+          <div class="vr-media">
+            <video src={v.video} poster={v.poster} preload="metadata" playsinline controls={false} data-vr></video>
+            <button class="vr-play" aria-label={`Reproducir testimonio de ${v.name}`} data-vr-play>
+              <svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="27" fill="none" stroke="#fff" stroke-width="4"/><path d="M24 18v24l19-12z" fill="#fff"/></svg>
+            </button>
+          </div>
+          <p class="vr-st" aria-label={`${v.stars ?? 5} estrellas`}>{'★'.repeat(v.stars ?? 5)}</p>
+          <h3>{v.title}</h3>
+          <p class="vr-text">{v.text}</p>
+          <p class="vr-name"><b>{v.name}</b> <span class="vr-ok">✓</span> Cliente verificado · {v.origin}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+)}
+
+<script>
+  document.querySelectorAll<HTMLElement>('.vr-media').forEach((m) => {
+    const v = m.querySelector<HTMLVideoElement>('video')!;
+    const b = m.querySelector<HTMLButtonElement>('[data-vr-play]')!;
+    const toggle = () => {
+      if (v.paused) {
+        document.querySelectorAll<HTMLVideoElement>('[data-vr]').forEach((o) => { if (o !== v) o.pause(); });
+        v.play(); b.hidden = true;
+      } else { v.pause(); b.hidden = false; }
+    };
+    b.addEventListener('click', toggle);
+    v.addEventListener('click', toggle);
+    v.addEventListener('ended', () => { b.hidden = false; });
+  });
+</script>
+
+<style>
+  .vr { background: #fff; padding: 7% 0 6%; }
+  .vr-rating { display: flex; justify-content: center; align-items: center; gap: 6px; margin: 0 0 1.2%; font-size: clamp(12px, 2.9vw, 20px); color: #222; white-space: nowrap; }
+  .vr-stars { display: inline-flex; font-size: clamp(13px, 3.2vw, 22px); line-height: 1; }
+  .vr-stars i { font-style: normal; background: linear-gradient(90deg, #f7b500 var(--f), #d9d9d9 var(--f)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .vr-title { text-align: center; font-size: clamp(20px, 4.4vw, 44px); font-weight: 700; color: #111; margin: 0 2% 7%; }
+  .vr-title span { color: #e8673f; }
+  .vr-track { display: flex; gap: 2.9%; overflow-x: auto; scroll-snap-type: x mandatory; padding: 0 1.8%; scroll-padding: 0 1.8%; scrollbar-width: none; }
+  .vr-track::-webkit-scrollbar { display: none; }
+  .vr-card { flex: 0 0 79%; scroll-snap-align: start; text-align: center; }
+  .vr-media { position: relative; aspect-ratio: 876 / 664; border-radius: 14px; overflow: hidden; background: #222; }
+  .vr-media video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .vr-play { position: absolute; inset: 0; margin: auto; width: 11.5%; height: auto; aspect-ratio: 1; background: none; border: 0; padding: 0; cursor: pointer; filter: drop-shadow(0 2px 6px rgba(0,0,0,.4)); }
+  .vr-play[hidden] { display: none; }
+  .vr-st { color: #f7b500; font-size: clamp(16px, 3.4vw, 28px); letter-spacing: 3px; margin: 4% 0 2%; }
+  .vr-card h3 { font-size: clamp(16px, 3.2vw, 26px); font-weight: 700; color: #2b2b2b; margin: 0 0 3%; }
+  .vr-text { font-size: clamp(13px, 2.6vw, 20px); line-height: 1.5; color: #333; margin: 0 2% 4%; }
+  .vr-name { font-size: clamp(13px, 2.6vw, 20px); color: #555; margin: 0; }
+  .vr-name b { color: #111; font-size: 1.15em; margin-right: 6px; }
+  .vr-ok { display: inline-grid; place-items: center; width: 1.1em; height: 1.1em; border-radius: 50%; background: #2fb24c; color: #fff; font-size: .75em; font-weight: 700; vertical-align: 1px; }
+</style>
