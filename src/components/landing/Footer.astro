@@ -1,0 +1,28 @@
+---
+import { site } from '../../config/site';
+const links = [
+  { href: '/terminos', t: 'Términos y condiciones' },
+  { href: '/privacidad', t: 'Aviso de privacidad' },
+  { href: '/envios', t: 'Envíos' },
+  { href: '/devoluciones', t: 'Devoluciones y garantía' },
+];
+---
+<footer class="lf">
+  <a href="/" class="lf-logo"><img src="/logo-termoconecta.png" alt={site.name} width="2172" height="724" loading="lazy" /></a>
+  <nav class="lf-links" aria-label="Información legal">
+    {links.map((l) => <a href={l.href}>{l.t}</a>)}
+  </nav>
+  <p class="lf-pay">🔒 Pago seguro · 🚚 Envío gratis por FedEx a todo México · ↩️ Garantía de 30 días</p>
+  <p class="lf-copy">© {new Date().getFullYear()} {site.name}. Todos los derechos reservados. Precios en pesos mexicanos (MXN).</p>
+</footer>
+<style>
+  .lf { background: #0b1b33; color: #b9c4d6; text-align: center; padding: 9% 5% 6%; }
+  .lf > * { max-width: 1000px; margin-left: auto; margin-right: auto; }
+  .lf-logo { display: inline-block; background: #fff; border-radius: 12px; padding: 6px 10px; line-height: 0; }
+  .lf-logo img { width: clamp(150px, 34vw, 240px); height: auto; }
+  .lf-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 22px; margin: 7% auto 6%; }
+  .lf-links a { color: #fff; text-decoration: none; font-size: clamp(14px, 2.8vw, 17px); font-weight: 600; }
+  .lf-links a:hover { text-decoration: underline; }
+  .lf-pay { font-size: clamp(12px, 2.5vw, 15px); line-height: 1.6; margin: 0 0 5%; }
+  .lf-copy { font-size: clamp(11px, 2.3vw, 13px); color: #8796ad; border-top: 1px solid #1d3050; padding-top: 5%; margin: 0 auto; }
+</style>
