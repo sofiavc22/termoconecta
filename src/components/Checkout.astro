@@ -358,4 +358,23 @@ const pct = upsell?.compareAt ? Math.round((1 - upsell.price / upsell.compareAt)
     .up-title { font-size: 20px; }
     .up-body { font-size: 15px; }
   }
+
+  /* ── Animación para llamar la atención (se detiene al marcar la casilla) ── */
+  @keyframes up-pulse {
+    0%, 70%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 90, 31, 0); }
+    78% { transform: scale(1.025); box-shadow: 0 0 0 6px rgba(255, 90, 31, .35); }
+    86% { transform: scale(1); box-shadow: 0 0 0 12px rgba(255, 90, 31, 0); }
+  }
+  @keyframes up-wiggle {
+    0%, 76%, 100% { transform: rotate(0); }
+    79% { transform: rotate(-12deg); } 82% { transform: rotate(10deg); }
+    85% { transform: rotate(-6deg); } 88% { transform: rotate(0); }
+  }
+  @keyframes up-badge { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+  .up { animation: up-pulse 2.6s ease-in-out infinite; transform-origin: center; }
+  .up .up-check { animation: up-wiggle 2.6s ease-in-out infinite; }
+  .up-save { display: inline-block; animation: up-badge 1.3s ease-in-out infinite; }
+  .up:has(input:checked), .up:has(input:checked) .up-check, .up:has(input:checked) .up-save { animation: none; }
+  .up:has(input:checked) { border-style: solid; border-color: #0a8a0a; background: #f0f9e8; }
+  @media (prefers-reduced-motion: reduce) { .up, .up .up-check, .up-save { animation: none; } }
 </style>
