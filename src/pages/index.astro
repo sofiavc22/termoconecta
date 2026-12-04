@@ -141,26 +141,8 @@ const wa = `https://wa.me/${site.whatsapp}`;
     </div>
   </section>
 
-  <footer class="footer">
-    <div class="wrap foot-grid">
-      <div>
-        <Image src={logo} alt={site.name} width={110} densities={[1, 2]} />
-        <p>{site.horario}</p>
-      </div>
-      <div>
-        <h4>Contacto</h4>
-        <p><a href={wa} target="_blank" rel="noopener">WhatsApp</a></p>
-        <p><a href={`mailto:${site.email}`}>{site.email}</a></p>
-      </div>
-      <div>
-        <h4>Información</h4>
-        <p><a href="/envios">Envíos</a></p>
-        <p><a href="/devoluciones">Devoluciones</a></p>
-        <p><a href="/privacidad">Aviso de privacidad</a></p>
-        <p><a href="/terminos">Términos y condiciones</a></p>
-      </div>
-    </div>
-    <p class="wrap copy">© {new Date().getFullYear()} {site.name}. Hecho en México.</p>
+  <footer class="footer footer-min">
+    <Image src={logo} alt={site.name} width={110} densities={[1, 2]} />
   </footer>
 
   <script>

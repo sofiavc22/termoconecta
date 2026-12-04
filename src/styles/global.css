@@ -235,3 +235,6 @@ p { margin: 0 0 1em; }
 .pdp-from b { color: var(--ink); }
 .pdp-after .trust { margin-top: 1.8rem; }
 .sec.dark h2, .sec.dark h3 { color: #fff; }
+
+.footer-min { display: flex; justify-content: center; padding: 2rem 0; }
+.footer-min img { margin: 0; }
