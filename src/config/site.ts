@@ -81,7 +81,7 @@ export const sizes = [
 // photo: opcional, ej. '/clientes/juan.jpg' (solo con permiso del cliente); sin foto se ven sus iniciales.
 // ago: hace cuánto, ej. '2 sem'. likes: número de reacciones (opcional).
 export const reviews: { name: string; text: string; ago?: string; likes?: number; photo?: string }[] = [
-  // { name: 'Juan P.', text: 'Los usé en el cableado de mi camioneta y quedaron perfectos.', ago: '3 sem', likes: 12 },
+  { name: 'Carlos Ramírez', text: 'Una chulada para arreglar el cableado del auto. Te ahorras un buen de tiempo y el empalme queda firme, protegido de la humedad y con un acabado profesional. Ya no tienes que sacar el cautín ni hacer un montón de vueltas con cinta. La verdad, son bastante prácticos y muy fáciles de usar. Vale la pena tenerlos en la caja de herramientas.' },
 ];
 
 export const faqs = [
