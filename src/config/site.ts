@@ -77,6 +77,7 @@ export const landingGallery: { src: string; alt: string; video?: boolean; poster
   { src: '/productos/video-sellado.mp4', poster: '/productos/video-sellado.jpg', video: true, alt: 'Video: conector TermoConecta sellándose con calor' },
   { src: '/venta/3-disenado.webp', alt: 'Diseñado para reparaciones reales: núcleo de soldadura, tubo de poliolefina y adhesivo IP67' },
   { src: '/venta/4-pasos.webp', alt: 'TermoConecta en 3 pasos fáciles: colócalo, aplica calor y listo' },
+  { src: '/venta/5-taller.webp', alt: 'Reseña de Alexis C. con el kit TermoConecta en el taller' },
 ];
 
 // Guía de calibres. ⚠️ Verifica que coincida con tu producto.
