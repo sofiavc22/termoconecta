@@ -20,12 +20,10 @@ const colors = ['#1e6fd9', '#ff5a1f', '#0a8a0a', '#8e44ad', '#c0392b', '#16a085'
             {r.ago && <span>{r.ago}</span>}
             <span class="rv-like">Me gusta</span>
             <span>Responder</span>
-            {r.likes ? (
-              <span class="rv-react">
-                <svg viewBox="0 0 36 18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="#1877f2"/><path d="M5 8h2v5H5zM8 13V8l2-4c1 0 1.5.6 1.3 1.6L11 7.5h2.3c.8 0 1.3.7 1.1 1.4l-1 3.3c-.2.5-.6.8-1.1.8z" fill="#fff"/><circle cx="25" cy="9" r="8" fill="#f33e58"/><path d="M25 13.5s-4.5-2.6-4.5-5.3c0-1.3 1-2.2 2.1-2.2.9 0 1.6.5 2.4 1.4.8-.9 1.5-1.4 2.4-1.4 1.2 0 2.1.9 2.1 2.2 0 2.7-4.5 5.3-4.5 5.3z" fill="#fff"/></svg>
-                {r.likes}
-              </span>
-            ) : null}
+            <span class="rv-react">
+              <svg viewBox="0 0 36 18" aria-label="Me gusta y Me encanta"><circle cx="9" cy="9" r="8.5" fill="#1877f2" stroke="#fff"/><path d="M5 8h2v5H5zM8 13V8l2-4c1 0 1.5.6 1.3 1.6L11 7.5h2.3c.8 0 1.3.7 1.1 1.4l-1 3.3c-.2.5-.6.8-1.1.8z" fill="#fff"/><circle cx="25" cy="9" r="8.5" fill="#f33e58" stroke="#fff"/><path d="M25 13.5s-4.5-2.6-4.5-5.3c0-1.3 1-2.2 2.1-2.2.9 0 1.6.5 2.4 1.4.8-.9 1.5-1.4 2.4-1.4 1.2 0 2.1.9 2.1 2.2 0 2.7-4.5 5.3-4.5 5.3z" fill="#fff"/></svg>
+              {r.likes ? <span>{r.likes}</span> : null}
+            </span>
           </div>
         </div>
       </article>
