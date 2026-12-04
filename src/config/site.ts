@@ -82,6 +82,7 @@ export const sizes = [
 // ago: hace cuánto, ej. '2 sem'. likes: número de reacciones (opcional).
 export const reviews: { name: string; text: string; ago?: string; likes?: number; photo?: string }[] = [
   { name: 'Carlos Ramírez', photo: '/clientes/carlos-ramirez.webp', text: 'Una chulada para arreglar el cableado del auto. Te ahorras un buen de tiempo y el empalme queda firme, protegido de la humedad y con un acabado profesional. Ya no tienes que sacar el cautín ni hacer un montón de vueltas con cinta. La verdad, son bastante prácticos y muy fáciles de usar. Vale la pena tenerlos en la caja de herramientas.' },
+  { name: 'Francisco Torres', photo: '/clientes/francisco-torres.webp', text: 'Me sacaron de un apuro con la instalación eléctrica de mi camioneta. Con tantito calor quedan unidos los cables y no tienes que preocuparte por que les entre agua. El resultado se ve limpio y resistente. No conocía este tipo de terminales, pero de ahora en adelante no me van a faltar en mis herramientas.' },
 ];
 
 export const faqs = [
