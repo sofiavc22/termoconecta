@@ -125,6 +125,10 @@ export const faqs = [
     a: 'No. El conector ya trae el anillo de soldadura adentro. Solo calientas con pistola de calor (o encendedor en emergencia) y la soldadura se funde sola mientras el tubo se encoge.',
   },
   {
+    q: '¿Necesito comprar una pistola de calor?',
+    a: 'No. Te regalamos la Pistola de Calor TermoConecta de 300 W (precio normal $199 MXN) con la compra de cualquier paquete. Solo marca la casilla del regalo al hacer tu pedido.',
+  },
+  {
     q: '¿Con qué los caliento?',
     a: 'Lo ideal es una pistola de calor; da un acabado parejo y rápido. En campo puedes usar encendedor o soplete con cuidado, manteniendo la flama en movimiento para no quemar el tubo.',
   },
