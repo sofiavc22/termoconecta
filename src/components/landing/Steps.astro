@@ -1,0 +1,33 @@
+---
+import SellCta from './SellCta.astro';
+const steps = [
+  { img: '/venta/pasos/paso1.webp', t: 'Colócalo', d: 'Pela unos 8 mm de aislante en las dos puntas y mete los cables en el conector del calibre correcto, hasta que se junten en el centro.' },
+  { img: '/venta/pasos/paso2.webp', t: 'Aplica calor', d: 'Calienta con una pistola de calor o un encendedor, girando el cable, hasta que el tubo se encoja y la soldadura se derrita.' },
+  { img: '/venta/pasos/paso3.webp', t: '¡Listo!', d: 'Obtienes una conexión soldada, sellada contra el agua y lista para el uso rudo.' },
+];
+---
+<section class="st">
+  <h2 class="st-title">3 pasos simples para<br /><span>conexiones perfectas</span></h2>
+  {steps.map((s, i) => (
+    <div class="st-step">
+      <div class="st-circle"><img src={s.img} alt={`Paso ${i + 1}: ${s.t}`} loading="lazy" /></div>
+      <span class="st-num">{i + 1}</span>
+      <h3>{s.t}</h3>
+      <p>{s.d}</p>
+    </div>
+  ))}
+  <div class="st-cta"><SellCta /></div>
+</section>
+<style>
+  .st { background: #f8f1ed; padding: 9% 1% 8%; text-align: center; }
+  .st > * { max-width: 1100px; margin-left: auto; margin-right: auto; }
+  .st-title { font-size: clamp(22px, 4.4vw, 46px); line-height: 1.35; font-weight: 700; color: #111; margin: 0 auto 10%; }
+  .st-title span { color: #e8673f; }
+  .st-step { margin-bottom: 11%; }
+  .st-circle { width: 39%; aspect-ratio: 1; margin: 0 auto; border-radius: 50%; background: #fff; overflow: hidden; display: grid; place-items: center; }
+  .st-circle img { width: 100%; height: auto; display: block; }
+  .st-num { display: inline-grid; place-items: center; width: clamp(36px, 7.2vw, 72px); aspect-ratio: 1; border-radius: 50%; background: #e2674a; color: #fff; font-weight: 700; font-size: clamp(16px, 3.2vw, 30px); border: 2px solid #fff; margin-top: calc(clamp(36px, 7.2vw, 72px) / -2.2); position: relative; }
+  .st-step h3 { font-size: clamp(15px, 3vw, 28px); font-weight: 700; color: #111; margin: 4% 0 3%; }
+  .st-step p { font-size: clamp(13px, 2.6vw, 22px); line-height: 1.6; color: #111; margin: 0 8%; }
+  .st-cta { margin-top: 2%; }
+</style>

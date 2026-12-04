@@ -1,0 +1,24 @@
+---
+import { site } from '../../config/site';
+---
+<div class="sc">
+  {site.ordersShipped && (
+    <p class="sc-fast"><span class="sc-dot" aria-hidden="true"></span><b>Se vende rápido:</b> <em>más de {site.ordersShipped.toLocaleString('es-MX')} pedidos enviados</em></p>
+  )}
+  <a class="sc-cta" href="/checkout">¡OBTÉN HASTA 50% DE DESCUENTO HOY!</a>
+</div>
+<style>
+  .sc { max-width: 1100px; margin: 0 auto; }
+  .sc-fast { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 0; font-size: clamp(13px, 2.6vw, 20px); color: #111; flex-wrap: wrap; text-align: center; }
+  .sc-fast b { font-weight: 700; } .sc-fast em { font-style: normal; font-weight: 700; color: #e8673f; }
+  .sc-dot { width: 16px; height: 16px; border-radius: 50%; background: #f2a07f; position: relative; flex: none; }
+  .sc-dot::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: #f2a07f; animation: sc-ping 1.6s ease-out infinite; }
+  @keyframes sc-ping { 0% { transform: scale(1); opacity: .7; } 100% { transform: scale(2.4); opacity: 0; } }
+  .sc-cta {
+    display: block; text-align: center; text-decoration: none; background: #57b85a; color: #fff; border-radius: 999px;
+    font-weight: 700; font-size: clamp(16px, 3.4vw, 30px); letter-spacing: .01em; padding: clamp(12px, 2.4vw, 22px) 10px;
+    margin-top: clamp(14px, 3.6vw, 30px); transition: background .15s;
+  }
+  .sc-cta:hover { background: #4aa64d; }
+  @media (prefers-reduced-motion: reduce) { .sc-dot::after { animation: none; } }
+</style>
