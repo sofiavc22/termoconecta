@@ -90,6 +90,7 @@ export const videoReviews: {
 export const photoReviews: { photo: string; name: string; text?: string; stars?: number }[] = [
   { photo: '/venta/resenas/braulio-l.webp', name: 'Braulio L.', stars: 5, text: 'Me gustó mucho el acabado. Ya no tengo que batallar con cinta de aislar y los empalmes se ven mucho más limpios y ordenados. Son fáciles de colocar y quedan bien ajustados al cable. Los recomiendo para trabajos eléctricos y reparaciones del carro.' },
   { photo: '/venta/resenas/gabriel-f.webp', name: 'Gabriel F.', stars: 5, text: 'Los compré para renovar el cableado de mi carro y me sorprendió lo sencillo que fue utilizarlos. Se nota bastante la diferencia con las terminales viejas. El acabado queda limpio y sin tanto rollo. Sí los volvería a comprar.' },
+  { photo: '/venta/resenas/pedro-p.webp', name: 'Pedro P.', stars: 5, text: 'Me dedico a reparar motos y estos conectores me han resultado muy prácticos. Con un poco de calor haces el empalme sin necesidad de usar tantas herramientas. Me gustó que puedes ver cómo queda la unión gracias al material transparente. Un buen producto para tener siempre en el taller.' },
 ];
 
 // Especificaciones técnicas (página de venta). ⚠️ Verifica que coincidan con tu producto.
