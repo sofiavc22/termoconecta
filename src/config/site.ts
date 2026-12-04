@@ -89,6 +89,7 @@ export const videoReviews: {
 // Reseñas con foto (página de venta). Vacío = solo se ve el encabezado con la calificación de Facebook.
 export const photoReviews: { photo: string; name: string; text?: string; stars?: number }[] = [
   { photo: '/venta/resenas/braulio-l.webp', name: 'Braulio L.', stars: 5, text: 'Me gustó mucho el acabado. Ya no tengo que batallar con cinta de aislar y los empalmes se ven mucho más limpios y ordenados. Son fáciles de colocar y quedan bien ajustados al cable. Los recomiendo para trabajos eléctricos y reparaciones del carro.' },
+  { photo: '/venta/resenas/gabriel-f.webp', name: 'Gabriel F.', stars: 5, text: 'Los compré para renovar el cableado de mi carro y me sorprendió lo sencillo que fue utilizarlos. Se nota bastante la diferencia con las terminales viejas. El acabado queda limpio y sin tanto rollo. Sí los volvería a comprar.' },
 ];
 
 // Especificaciones técnicas (página de venta). ⚠️ Verifica que coincidan con tu producto.
