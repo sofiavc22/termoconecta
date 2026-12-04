@@ -1,0 +1,43 @@
+---
+import SellCta from './SellCta.astro';
+const faqs = [
+  { q: '¿Necesito herramientas especiales?', a: 'No. Solo pelas los cables, los metes en el conector y aplicas calor con una pistola de calor o un encendedor. Sin pinzas de crimpar ni cautín.' },
+  { q: '¿La conexión de verdad es fuerte o solo práctica?', a: 'Es fuerte: el anillo de soldadura se derrite y une los hilos de cobre, y el tubo se encoge encima para dar soporte. Queda una unión soldada, no solo apretada.' },
+  { q: '¿De verdad son a prueba de agua?', a: 'Sí. Los anillos de adhesivo en los extremos se derriten y sellan el empalme contra agua, humedad, polvo y sal.' },
+  { q: '¿La soldadura se derrite antes de que se queme el tubo?', a: 'Sí. El tubo empieza a encogerse desde unos 80 °C y la soldadura se derrite alrededor de 138 °C, muy por debajo del punto en que se dañaría el tubo. Mantén el calor en movimiento y gira el cable para un acabado parejo.' },
+  { q: '¿Puedo usarlos en el cableado de autos o botes?', a: 'Sí. Al quedar soldados y sellados, aguantan la vibración, la humedad y los cambios de temperatura de autos, motos, remolques y botes.' },
+  { q: '¿Con qué calibres de cable funcionan?', a: 'Blanco: 26–24 AWG. Rojo: 22–18 AWG. Azul: 16–14 AWG. Amarillo: 12–10 AWG. Si tu cable queda entre dos medidas, usa la más grande.' },
+  { q: '¿Cuánto tarda el envío?', a: 'Enviamos gratis por FedEx a toda la República. Te mandamos el número de guía en cuanto sale tu pedido.' },
+  { q: '¿Cómo funciona la garantía de reembolso de 30 días?', a: 'Si no quedas satisfecho, tienes 30 días desde que recibes tu pedido para pedir tu reembolso o un reemplazo. Escríbenos y te ayudamos.' },
+];
+---
+<section class="fq">
+  <h2 class="fq-title">Preguntas <span>frecuentes</span></h2>
+  <p class="fq-sub">Aquí están las respuestas a tus dudas.</p>
+  <div class="fq-list">
+    {faqs.map((f) => (
+      <details>
+        <summary>{f.q}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+        <p>{f.a}</p>
+      </details>
+    ))}
+  </div>
+  <div class="fq-cta"><SellCta /></div>
+</section>
+<style>
+  .fq { background: #f7f7f7; padding: 5% 1.5% 4%; }
+  .fq > * { max-width: 1100px; margin-left: auto; margin-right: auto; }
+  .fq-title { text-align: center; font-size: clamp(24px, 4.8vw, 50px); font-weight: 700; color: #111; margin: 0 0 2%; }
+  .fq-title span { color: #f0712f; }
+  .fq-sub { text-align: center; font-size: clamp(14px, 3vw, 26px); color: #111; margin: 0 0 5%; }
+  .fq-list details { border-bottom: 1.5px solid #c9c9c9; }
+  .fq-list summary {
+    list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    padding: clamp(14px, 3vw, 30px) clamp(10px, 2vw, 20px); font-weight: 700; font-size: clamp(14px, 2.6vw, 22px); color: #222;
+  }
+  .fq-list summary::-webkit-details-marker { display: none; }
+  .fq-list summary svg { width: clamp(18px, 3vw, 28px); flex: none; color: #222; transition: transform .2s; }
+  .fq-list details[open] summary svg { transform: rotate(180deg); }
+  .fq-list details p { margin: 0; padding: 0 clamp(10px, 2vw, 20px) clamp(14px, 3vw, 26px); font-size: clamp(13px, 2.5vw, 20px); line-height: 1.6; color: #444; }
+  .fq-cta { margin-top: 7%; }
+</style>

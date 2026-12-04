@@ -1,0 +1,89 @@
+---
+import { site } from '../../config/site';
+const rows = [
+  'Impermeable IP67',
+  'Conexión fuerte y segura',
+  'Solución permanente',
+  'Ideal para autos y botes',
+  'Cableado limpio y ordenado',
+];
+---
+<section class="cp">
+  <h2 class="cp-title">El único conector que <span>de verdad aguanta</span></h2>
+  <div class="cp-scroll" data-cp-scroll>
+    <table class="cp-table">
+      <thead>
+        <tr>
+          <th class="cp-label"></th>
+          <th class="cp-us">
+            <img class="cp-prod" src="/productos/kit-thumb.webp" alt="" width="120" height="120" loading="lazy" />
+            <img class="cp-logo" src="/logo-termoconecta.png" alt={site.name} width="2172" height="724" loading="lazy" />
+          </th>
+          <th>
+            <svg class="cp-ic" viewBox="0 0 80 80" aria-hidden="true"><path d="M18 14 32 8l20 40-10 5z" fill="#9aa0aa"/><path d="M42 53l10-5 8 16c1.3 2.8.2 5.6-2.4 6.8-2.6 1.3-5.5.3-6.8-2.4z" fill="#c9ced6"/><path d="M45 58l7-3.5" stroke="#9aa0aa" stroke-width="2"/></svg>
+            <b>Conector de crimpar</b>
+          </th>
+          <th>
+            <svg class="cp-ic" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="38" r="26" fill="#111"/><circle cx="40" cy="38" r="12" fill="#fff"/><circle cx="40" cy="38" r="12" fill="none" stroke="#444" stroke-width="2"/><path d="M60 55c4 6 6 12 4 16l-20-6c4-2 10-6 16-10z" fill="#111"/></svg>
+            <b>Cinta de aislar</b>
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((r) => (
+          <tr>
+            <th class="cp-label" scope="row">{r}</th>
+            <td class="cp-us"><span class="cp-yes" aria-label="Sí">✓</span></td>
+            <td><span class="cp-no" aria-label="No">✕</span></td>
+            <td><span class="cp-no" aria-label="No">✕</span></td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <div class="cp-bar" aria-hidden="true"><span data-cp-bar></span></div>
+  <p class="cp-hint">Desliza para ver más <span aria-hidden="true">»</span></p>
+</section>
+
+<script>
+  const box = document.querySelector<HTMLElement>('[data-cp-scroll]');
+  const bar = document.querySelector<HTMLElement>('[data-cp-bar]');
+  if (box && bar) {
+    const upd = () => {
+      const vis = box.clientWidth / box.scrollWidth;
+      const pos = box.scrollLeft / Math.max(1, box.scrollWidth - box.clientWidth);
+      bar.style.width = vis * 100 + '%';
+      bar.style.marginLeft = pos * (1 - vis) * 100 + '%';
+      bar.parentElement!.style.display = vis >= 0.999 ? 'none' : '';
+      document.querySelector<HTMLElement>('.cp-hint')!.style.display = vis >= 0.999 ? 'none' : '';
+    };
+    box.addEventListener('scroll', upd, { passive: true });
+    window.addEventListener('resize', upd);
+    upd();
+  }
+</script>
+
+<style>
+  .cp { background: #fcf5f2; padding: 7% 1% 6%; }
+  .cp > * { max-width: 1100px; margin-left: auto; margin-right: auto; }
+  .cp-title { text-align: center; font-size: clamp(20px, 4.4vw, 46px); font-weight: 700; color: #111; margin: 0 2% 9%; }
+  .cp-title span { color: #e8673f; }
+  .cp-scroll { overflow-x: auto; scrollbar-width: none; }
+  .cp-scroll::-webkit-scrollbar { display: none; }
+  .cp-table { border-collapse: collapse; width: max(100%, 500px); table-layout: fixed; }
+  .cp-table th, .cp-table td { padding: clamp(14px, 3vw, 30px) clamp(8px, 2vw, 20px); text-align: center; border-bottom: 1.5px solid #e2dcd9; }
+  .cp-table thead th { border-bottom: 1.5px solid #e2dcd9; vertical-align: bottom; font-size: clamp(13px, 2.4vw, 20px); font-weight: 700; color: #111; }
+  .cp-table .cp-label { width: 28%; text-align: left; font-size: clamp(14px, 2.6vw, 22px); font-weight: 700; color: #333; line-height: 1.35; }
+  .cp-table thead .cp-label { border-bottom-color: #e2dcd9; }
+  .cp-us { width: 30%; background: #fff; }
+  thead .cp-us { border-radius: 16px 16px 0 0; }
+  .cp-prod { width: 52%; max-width: 110px; height: auto; display: block; margin: 0 auto 10px; }
+  .cp-logo { width: 82%; height: auto; display: block; margin: 0 auto; }
+  .cp-ic { width: clamp(56px, 12vw, 110px); height: auto; display: block; margin: 0 auto 14px; }
+  .cp-yes, .cp-no { display: inline-grid; place-items: center; width: clamp(28px, 4.4vw, 46px); aspect-ratio: 1; border-radius: 50%; color: #fff; font-weight: 700; font-size: clamp(15px, 2.6vw, 26px); }
+  .cp-yes { background: #43b14a; }
+  .cp-no { background: #7d7d7d; font-size: clamp(13px, 2.2vw, 22px); }
+  .cp-bar { height: 7px; background: #ececec; border-radius: 99px; margin-top: 4%; width: 88%; overflow: hidden; }
+  .cp-bar span { display: block; height: 100%; background: #f0663a; border-radius: 99px; width: 40%; }
+  .cp-hint { text-align: center; font-weight: 700; font-size: clamp(15px, 3vw, 26px); color: #333; margin: 3% 0 0; }
+</style>
