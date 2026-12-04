@@ -45,16 +45,15 @@ export const gallery: { src: string; alt: string; video?: boolean; poster?: stri
   { src: '/productos/4-tabla.webp', alt: 'Tabla de colores, calibres y piezas por caja' },
 ];
 
-// Paso 1: paquetes. Precios en MXN convertidos de USD al tipo de cambio FIX
-// de Banxico del 3-dic-2026 (19.6127). Ajustados a terminación 9.
+// Paso 1: paquetes. Precios en MXN. compareAt = precio regular tachado (el doble).
 // `compareAt` = precio regular (se muestra tachado en rojo). Debe ser un precio
 // que de verdad hayas cobrado; si no tienes, pon null y no se muestra.
 // Todos incluyen envío gratis por FedEx.
 export const bundles = [
-  { id: 'kit50', name: 'Kit 50 pzas.', pieces: 50, price: 489, compareAt: 689 as number | null },
-  { id: 'kit100', name: 'Kit 100 pzas.', pieces: 100, price: 779, compareAt: 1179 as number | null },
-  { id: 'kit250', name: 'Kit 250 pzas.', pieces: 250, price: 1179, compareAt: 1959 as number | null },
-  { id: 'kit500', name: 'Kit 500 pzas.', pieces: 500, price: 1959, compareAt: 3919 as number | null },
+  { id: 'kit50', name: 'Kit 50 pzas.', pieces: 50, price: 449, compareAt: 898 as number | null },
+  { id: 'kit100', name: 'Kit 100 pzas.', pieces: 100, price: 599, compareAt: 1198 as number | null },
+  { id: 'kit250', name: 'Kit 250 pzas.', pieces: 250, price: 799, compareAt: 1598 as number | null },
+  { id: 'kit500', name: 'Kit 500 pzas.', pieces: 500, price: 999, compareAt: 1998 as number | null },
 ];
 export const defaultBundle = 'kit500';
 
