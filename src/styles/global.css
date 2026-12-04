@@ -238,3 +238,9 @@ p { margin: 0 0 1em; }
 
 .footer-min { display: flex; justify-content: center; padding: 2rem 0; }
 .footer-min img { margin: 0; }
+
+/* Logo oficial (archivo sin modificar) */
+.logo-link { display: inline-block; line-height: 0; }
+.logo-img { display: block; width: 190px; height: auto; }
+@media (min-width: 800px) { .logo-img { width: 240px; } }
+.footer-min .logo-img { width: 200px; background: #fff; border-radius: 10px; padding: 4px; }

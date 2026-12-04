@@ -53,7 +53,7 @@ const wa = `https://wa.me/${site.whatsapp}`;
 ---
 <Base>
   <header class="h2-header">
-    <a href="/" class="wordmark" aria-label={site.name}><span class="wm-a">Termo</span><span class="wm-b">Conecta</span></a>
+    <a href="/" class="logo-link"><img class="logo-img" src="/logo-termoconecta.png" alt={site.name} width="2172" height="724" fetchpriority="high" /></a>
   </header>
 
   {site.promo && (
@@ -142,7 +142,7 @@ const wa = `https://wa.me/${site.whatsapp}`;
   </section>
 
   <footer class="footer footer-min">
-    <Image src={logo} alt={site.name} width={110} densities={[1, 2]} />
+    <img class="logo-img logo-foot" src="/logo-termoconecta.png" alt={site.name} width="2172" height="724" loading="lazy" />
   </footer>
 
   <script>
