@@ -7,4 +7,6 @@ export default defineConfig({
   adapter: vercel(),
   // Estilos dentro del HTML: evita que una hoja de estilos separada falle en Vercel.
   build: { inlineStylesheets: 'always' },
+  // Mientras se arma la página de venta, la principal manda al checkout.
+  redirects: { '/': '/checkout' },
 });
