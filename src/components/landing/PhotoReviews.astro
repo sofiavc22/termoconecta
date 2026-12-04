@@ -7,7 +7,8 @@ const r = site.rating;
   {r && (
     <div class="pr-fb">
       <span class="pr-fb-logo">facebook</span>
-      <span class="pr-fb-rate"><i aria-hidden="true">★</i> Calificación <b>{r.value}</b></span>
+      <span class="pr-fb-stars" aria-hidden="true">{Array.from({ length: 5 }, (_, i) => <i style={`--f:${Math.max(0, Math.min(1, r.value - i)) * 100}%`}>★</i>)}</span>
+      <span class="pr-fb-rate">Calificación <b>{r.value}</b> de 5</span>
       <span class="pr-fb-count">{r.count.toLocaleString('es-MX')} reseñas</span>
     </div>
   )}
@@ -35,7 +36,8 @@ const r = site.rating;
   .pr-fb { display: grid; justify-items: center; gap: 4px; margin-bottom: 8%; }
   .pr-fb-logo { font-family: Helvetica, Arial, sans-serif; font-weight: 700; font-size: clamp(34px, 6.4vw, 64px); letter-spacing: -.03em; color: #1877f2; line-height: 1.1; }
   .pr-fb-rate { font-size: clamp(16px, 3.2vw, 28px); color: #222; }
-  .pr-fb-rate i { font-style: normal; color: #f7b500; margin-right: 6px; }
+  .pr-fb-stars { display: inline-flex; gap: 2px; font-size: clamp(24px, 5vw, 44px); line-height: 1; margin: 4px 0 2px; }
+  .pr-fb-stars i { font-style: normal; background: linear-gradient(90deg, #f7b500 var(--f), #d9d9d9 var(--f)); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .pr-fb-count { font-size: clamp(12px, 2.4vw, 18px); color: #777; }
   .pr-list { display: grid; gap: clamp(24px, 6vw, 56px); }
   .pr-card img { width: 100%; height: auto; display: block; border-radius: 14px; }
