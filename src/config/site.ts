@@ -26,7 +26,7 @@ export const site = {
   // Promoción de la franja roja. ⚠️ Pon la fecha REAL en que termina tu promo.
   // Al llegar a cero, el contador desaparece solo.
   // Pedidos enviados (número REAL). null = se muestra "Envío por FedEx a todo México".
-  ordersShipped: null as null | number,
+  ordersShipped: 2900 as null | number,
 
   promo: {
     code: 'TERMO50',
