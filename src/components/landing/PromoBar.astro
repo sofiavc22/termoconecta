@@ -3,7 +3,7 @@ import { site } from '../../config/site';
 const ends = site.promo?.endsAt ?? '';
 ---
 <div class="pb" data-pb-ends={ends}>
-  <p class="pb-text">PROMO DE NAVIDAD<br />HASTA 50% DE DESCUENTO</p>
+  <p class="pb-text"><span aria-hidden="true">🎄</span> PROMO DE NAVIDAD <span aria-hidden="true">🎁</span><br />HASTA 50% + PISTOLA GRATIS</p>
   {ends && (
     <div class="pb-timer" data-pb-timer>
       <div><b data-pb="0">00</b><small>HRS</small></div>
@@ -37,12 +37,12 @@ const ends = site.promo?.endsAt ?? '';
 </script>
 
 <style>
-  .pb { background: #e04848; color: #fff; display: flex; align-items: center; justify-content: center; gap: 14px; padding: 9px 10px; }
-  .pb-text { margin: 0; text-align: center; font-weight: 700; font-size: 15px; line-height: 1.25; letter-spacing: .01em; }
-  .pb-timer { display: flex; align-items: center; gap: 4px; background: #c8302f; border-radius: 6px; padding: 5px 12px 4px; }
-  .pb-timer div { display: grid; justify-items: center; line-height: 1; min-width: 34px; }
-  .pb-timer b { font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .pb { background: #e04848; color: #fff; display: flex; align-items: center; justify-content: center; gap: clamp(8px, 2.5vw, 40px); padding: 9px 8px; }
+  .pb-text { margin: 0; text-align: center; font-weight: 700; font-size: clamp(11px, 3.3vw, 20px); line-height: 1.3; letter-spacing: .01em; white-space: nowrap; }
+  .pb-timer { display: flex; align-items: center; gap: 3px; background: #c8302f; border-radius: 6px; padding: 5px clamp(6px, 2vw, 14px) 4px; flex: none; }
+  .pb-timer div { display: grid; justify-items: center; line-height: 1; min-width: clamp(24px, 7vw, 40px); }
+  .pb-timer b { font-size: clamp(17px, 5.4vw, 32px); font-weight: 700; font-variant-numeric: tabular-nums; }
   .pb-timer small { font-size: 8px; font-weight: 700; margin-top: 3px; letter-spacing: .03em; }
-  .pb-timer span { font-size: 20px; font-weight: 700; margin-top: -10px; }
-  @media (min-width: 700px) { .pb { gap: 40px; padding: 12px; } .pb-text { font-size: 20px; } .pb-timer b { font-size: 32px; } .pb-timer small { font-size: 10px; } }
+  .pb-timer span { font-size: clamp(14px, 4.4vw, 26px); font-weight: 700; margin-top: -10px; }
+  @media (min-width: 700px) { .pb { padding: 12px; } .pb-timer small { font-size: 10px; } }
 </style>
