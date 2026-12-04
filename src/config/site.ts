@@ -115,8 +115,4 @@ export const faqs = [
     q: '¿Puedo devolverlo?',
     a: 'Sí. Si no quedas satisfecho tienes 30 días para solicitar tu devolución. Escríbenos por WhatsApp o correo y te ayudamos.',
   },
-  {
-    q: '¿Dan factura?',
-    a: 'Sí, emitimos CFDI. Mándanos tus datos fiscales después de tu compra.',
-  },
 ];
