@@ -5,4 +5,6 @@ import vercel from '@astrojs/vercel';
 export default defineConfig({
   site: 'https://termoconecta.mx',
   adapter: vercel(),
+  // Estilos dentro del HTML: evita que una hoja de estilos separada falle en Vercel.
+  build: { inlineStylesheets: 'always' },
 });
