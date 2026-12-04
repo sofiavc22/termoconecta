@@ -86,6 +86,9 @@ export const videoReviews: {
   video: string; poster?: string; title: string; text: string; name: string; origin: string; stars?: number;
 }[] = [];
 
+// Reseñas con foto (página de venta). Vacío = solo se ve el encabezado con la calificación de Facebook.
+export const photoReviews: { photo: string; name: string; text?: string; stars?: number }[] = [];
+
 // Especificaciones técnicas (página de venta). ⚠️ Verifica que coincidan con tu producto.
 export const specs = {
   shrinkTemp: '80 °C / 176 °F',
