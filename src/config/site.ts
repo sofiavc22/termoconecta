@@ -71,6 +71,9 @@ export const upsell = {
 // Link de pago. Vacío = el botón abre WhatsApp con el pedido ya escrito.
 export const checkoutUrl = '';
 
+// Página de venta (/): galería propia. Vacía = usa la misma del checkout.
+export const landingGallery: { src: string; alt: string; video?: boolean; poster?: string }[] = [];
+
 // Guía de calibres. ⚠️ Verifica que coincida con tu producto.
 export const sizes = [
   { color: '#F4F4F4', name: 'Blanco', awg: '26–24 AWG', mm: '0.1–0.2 mm²', uso: 'Sensores, señales, LEDs' },

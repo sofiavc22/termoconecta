@@ -1,0 +1,48 @@
+---
+import { site } from '../../config/site';
+const ends = site.promo?.endsAt ?? '';
+---
+<div class="pb" data-pb-ends={ends}>
+  <p class="pb-text">PROMO DE NAVIDAD<br />HASTA 50% DE DESCUENTO</p>
+  {ends && (
+    <div class="pb-timer" data-pb-timer>
+      <div><b data-pb="0">00</b><small>HRS</small></div>
+      <span>:</span>
+      <div><b data-pb="1">00</b><small>MIN</small></div>
+      <span>:</span>
+      <div><b data-pb="2">00</b><small>SEG</small></div>
+    </div>
+  )}
+</div>
+
+<script>
+  const bar = document.querySelector<HTMLElement>('[data-pb-ends]');
+  const ends = bar?.dataset.pbEnds;
+  if (bar && ends) {
+    const end = new Date(ends).getTime();
+    const p = (n: number) => String(n).padStart(2, '0');
+    const nums = bar.querySelectorAll<HTMLElement>('[data-pb]');
+    const labels = bar.querySelectorAll<HTMLElement>('.pb-timer small');
+    const tick = () => {
+      const s = Math.max(0, Math.floor((end - Date.now()) / 1000));
+      if (s === 0) { bar.querySelector('[data-pb-timer]')?.remove(); return; }
+      const v = s >= 86400
+        ? [[Math.floor(s / 86400), 'DÍAS'], [Math.floor((s % 86400) / 3600), 'HRS'], [Math.floor((s % 3600) / 60), 'MIN']]
+        : [[Math.floor(s / 3600), 'HRS'], [Math.floor((s % 3600) / 60), 'MIN'], [s % 60, 'SEG']];
+      v.forEach(([n, l], i) => { nums[i].textContent = p(n as number); labels[i].textContent = l as string; });
+      setTimeout(tick, 1000);
+    };
+    tick();
+  }
+</script>
+
+<style>
+  .pb { background: #e04848; color: #fff; display: flex; align-items: center; justify-content: center; gap: 14px; padding: 9px 10px; }
+  .pb-text { margin: 0; text-align: center; font-weight: 700; font-size: 15px; line-height: 1.25; letter-spacing: .01em; }
+  .pb-timer { display: flex; align-items: center; gap: 4px; background: #c8302f; border-radius: 6px; padding: 5px 12px 4px; }
+  .pb-timer div { display: grid; justify-items: center; line-height: 1; min-width: 34px; }
+  .pb-timer b { font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .pb-timer small { font-size: 8px; font-weight: 700; margin-top: 3px; letter-spacing: .03em; }
+  .pb-timer span { font-size: 20px; font-weight: 700; margin-top: -10px; }
+  @media (min-width: 700px) { .pb { gap: 40px; padding: 12px; } .pb-text { font-size: 20px; } .pb-timer b { font-size: 32px; } .pb-timer small { font-size: 10px; } }
+</style>

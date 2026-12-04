@@ -1,0 +1,100 @@
+---
+import { site, gallery, landingGallery } from '../../config/site';
+const items = landingGallery.length ? landingGallery : gallery;
+const r = site.rating;
+---
+<section class="hero2">
+  <div class="h-gallery">
+    <div class="h-track" data-h-track>
+      {items.map((g, i) => (
+        <div class="h-slide">
+          {g.video
+            ? <video src={g.src} poster={g.poster} autoplay muted loop playsinline preload="metadata" aria-label={g.alt}></video>
+            : <img src={g.src} alt={g.alt} loading={i === 0 ? 'eager' : 'lazy'} />}
+        </div>
+      ))}
+    </div>
+    <button class="h-arrow prev" data-h-prev aria-label="Imagen anterior" hidden>‹</button>
+    <button class="h-arrow next" data-h-next aria-label="Imagen siguiente">›</button>
+  </div>
+  <div class="h-thumbs" data-h-thumbs>
+    {items.map((g, i) => (
+      <button class={`h-thumb ${i === 0 ? 'on' : ''}`} aria-label={`Ver imagen ${i + 1}`}>
+        <img src={g.video ? g.poster : g.src} alt="" loading="lazy" />
+        {g.video && <span class="h-play" aria-hidden="true">▶</span>}
+      </button>
+    ))}
+  </div>
+
+  <div class="h-info">
+    {r && (
+      <p class="h-rating">
+        <span class="h-stars" aria-hidden="true">
+          {Array.from({ length: 5 }, (_, i) => <i style={`--f:${Math.max(0, Math.min(1, r.value - i)) * 100}%`}>★</i>)}
+        </span>
+        <span>Calificación <b>{r.value}</b> con <b>{r.count.toLocaleString('es-MX')}</b> reseñas en Facebook</span>
+      </p>
+    )}
+    <h1 class="h-title">Kit de Conectores Termorretráctiles con Soldadura {site.name}</h1>
+    <p class="h-sub">Ideal para proyectos automotrices, marinos y de casa.</p>
+  </div>
+</section>
+
+<script>
+  const track = document.querySelector<HTMLElement>('[data-h-track]');
+  if (track) {
+    const thumbs = [...document.querySelectorAll<HTMLButtonElement>('[data-h-thumbs] .h-thumb')];
+    const n = thumbs.length;
+    const cur = () => Math.round(track.scrollLeft / track.clientWidth);
+    const go = (i: number) => track.scrollTo({ left: ((i + n) % n) * track.clientWidth, behavior: 'smooth' });
+    const prev = document.querySelector<HTMLButtonElement>('[data-h-prev]')!;
+    prev.addEventListener('click', () => go(cur() - 1));
+    document.querySelector('[data-h-next]')!.addEventListener('click', () => go(cur() + 1));
+    thumbs.forEach((t, i) => t.addEventListener('click', () => go(i)));
+    let raf = 0;
+    track.addEventListener('scroll', () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const c = cur();
+        thumbs.forEach((t, i) => t.classList.toggle('on', i === c));
+        prev.hidden = c === 0;
+        thumbs[c]?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      });
+    });
+    const vids = [...track.querySelectorAll<HTMLVideoElement>('video')];
+    const playAll = () => vids.forEach((v) => { v.muted = true; v.play().catch(() => {}); });
+    playAll();
+    ['touchstart', 'scroll', 'click'].forEach((ev) => window.addEventListener(ev, playAll, { once: true, passive: true, capture: true }));
+  }
+</script>
+
+<style>
+  .hero2 { background: #f7f7f7; padding: 30px 0 20px; }
+  .h-gallery { position: relative; max-width: 780px; margin: 0 auto; }
+  .h-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .h-track::-webkit-scrollbar { display: none; }
+  .h-slide { flex: 0 0 100%; aspect-ratio: 1; scroll-snap-align: start; background: #fff; }
+  .h-slide img, .h-slide video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .h-arrow {
+    position: absolute; top: 50%; transform: translateY(-50%); width: 46px; height: 46px; border-radius: 50%; border: 0;
+    background: rgba(110, 30, 20, .75); color: #fff; font-size: 30px; font-weight: 700; line-height: 1; cursor: pointer;
+    display: grid; place-items: center; padding-bottom: 4px;
+  }
+  .h-arrow.prev { left: 6px; } .h-arrow.next { right: 6px; }
+  .h-arrow[hidden] { display: none; }
+  .h-thumbs { display: flex; gap: 14px; max-width: 780px; margin: 10px auto 0; overflow-x: auto; scrollbar-width: none; padding: 0 0 2px; }
+  .h-thumbs::-webkit-scrollbar { display: none; }
+  .h-thumb { position: relative; flex: 0 0 calc((100% - 56px) / 5); aspect-ratio: 1; padding: 0; border: 1.5px solid #555; border-radius: 3px; background: #fff; overflow: hidden; cursor: pointer; }
+  .h-thumb.on { border: 2px solid #c8c8c8; }
+  .h-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .h-play { position: absolute; inset: 0; display: grid; place-items: center; color: #fff; font-size: 14px; text-shadow: 0 1px 3px rgba(0,0,0,.6); }
+  .h-info { max-width: 780px; margin: 0 auto; padding: 26px 0 0; }
+  .h-rating { display: flex; align-items: center; gap: 6px; white-space: nowrap; margin: 0 0 12px; font-size: min(15px, 3.6vw); color: #222; }
+  .h-rating b { font-weight: 700; }
+  .h-stars { display: inline-flex; font-size: min(18px, 4.3vw); line-height: 1; }
+  .h-stars i { font-style: normal; background: linear-gradient(90deg, #f7b500 var(--f), #d9d9d9 var(--f)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .h-title { font-size: 28px; line-height: 1.2; font-weight: 700; color: #111; margin: 0 0 14px; }
+  .h-sub { font-size: 16px; color: #222; margin: 0; }
+  @media (max-width: 800px) { .h-info, .h-thumbs { padding-left: 14px; padding-right: 14px; } }
+  @media (min-width: 800px) { .h-title { font-size: 40px; } .h-sub { font-size: 19px; } .h-rating { font-size: 18px; } }
+</style>
