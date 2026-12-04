@@ -70,31 +70,30 @@ const r = site.rating;
 
 <style>
   .hero2 { background: #f7f7f7; padding: 30px 0 20px; }
-  .h-gallery { position: relative; max-width: 780px; margin: 0 auto; }
+  .hero2 > * { padding-left: 1.75%; padding-right: 1.75%; }
+  .h-gallery { position: relative; max-width: 1100px; margin: 0 auto; box-sizing: content-box; }
   .h-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
   .h-track::-webkit-scrollbar { display: none; }
-  .h-slide { flex: 0 0 100%; aspect-ratio: 1; scroll-snap-align: start; background: #fff; }
-  .h-slide img, .h-slide video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .h-slide { flex: 0 0 100%; aspect-ratio: 1088 / 740; scroll-snap-align: start; background: #fff; }
+  .h-slide img, .h-slide video { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
   .h-arrow {
-    position: absolute; top: 50%; transform: translateY(-50%); width: 46px; height: 46px; border-radius: 50%; border: 0;
-    background: rgba(110, 30, 20, .75); color: #fff; font-size: 30px; font-weight: 700; line-height: 1; cursor: pointer;
+    position: absolute; top: 50%; transform: translateY(-50%); width: clamp(40px, 8.8%, 96px); aspect-ratio: 1; height: auto; border-radius: 50%; border: 0;
+    background: rgba(60, 40, 35, .7); color: #fff; font-size: clamp(24px, 4vw, 40px); font-weight: 700; line-height: 1; cursor: pointer;
     display: grid; place-items: center; padding-bottom: 4px;
   }
-  .h-arrow.prev { left: 6px; } .h-arrow.next { right: 6px; }
+  .h-arrow.prev { left: calc(1.75% + 4px); } .h-arrow.next { right: calc(1.75% + 4px); }
   .h-arrow[hidden] { display: none; }
-  .h-thumbs { display: flex; gap: 14px; max-width: 780px; margin: 10px auto 0; overflow-x: auto; scrollbar-width: none; padding: 0 0 2px; }
+  .h-thumbs { display: flex; justify-content: space-between; max-width: 1100px; margin: 1.6% auto 0; box-sizing: content-box; }
   .h-thumbs::-webkit-scrollbar { display: none; }
-  .h-thumb { position: relative; flex: 0 0 calc((100% - 56px) / 5); aspect-ratio: 1; padding: 0; border: 1.5px solid #555; border-radius: 3px; background: #fff; overflow: hidden; cursor: pointer; }
-  .h-thumb.on { border: 2px solid #c8c8c8; }
+  .h-thumb { position: relative; flex: 0 0 13%; aspect-ratio: 1; padding: 0; border: 1.5px solid #9a9a9a; border-radius: 3px; background: #fff; overflow: hidden; cursor: pointer; }
+  .h-thumb.on { border: 2px solid #d0d0d0; }
   .h-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .h-play { position: absolute; inset: 0; display: grid; place-items: center; color: #fff; font-size: 14px; text-shadow: 0 1px 3px rgba(0,0,0,.6); }
-  .h-info { max-width: 780px; margin: 0 auto; padding: 26px 0 0; }
-  .h-rating { display: flex; align-items: center; gap: 6px; white-space: nowrap; margin: 0 0 12px; font-size: min(15px, 3.6vw); color: #222; }
+  .h-info { max-width: 1100px; margin: 0 auto; padding-top: 6%; box-sizing: content-box; }
+  .h-rating { display: flex; align-items: center; gap: 6px; white-space: nowrap; margin: 0 0 12px; font-size: clamp(12px, 2.9vw, 20px); color: #222; }
   .h-rating b { font-weight: 700; }
-  .h-stars { display: inline-flex; font-size: min(18px, 4.3vw); line-height: 1; }
+  .h-stars { display: inline-flex; font-size: clamp(13px, 3.2vw, 22px); line-height: 1; }
   .h-stars i { font-style: normal; background: linear-gradient(90deg, #f7b500 var(--f), #d9d9d9 var(--f)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .h-title { font-size: 28px; line-height: 1.2; font-weight: 700; color: #111; margin: 0 0 14px; }
-  .h-sub { font-size: 16px; color: #222; margin: 0; }
-  @media (max-width: 800px) { .h-info, .h-thumbs { padding-left: 14px; padding-right: 14px; } }
-  @media (min-width: 800px) { .h-title { font-size: 40px; } .h-sub { font-size: 19px; } .h-rating { font-size: 18px; } }
+  .h-title { font-size: clamp(20px, 4.3vw, 44px); line-height: 1.25; font-weight: 700; color: #111; margin: 0 0 3.5%; }
+  .h-sub { font-size: clamp(14px, 2.8vw, 20px); color: #222; margin: 0; }
 </style>
