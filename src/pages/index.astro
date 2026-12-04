@@ -128,6 +128,19 @@ const wa = `https://wa.me/${site.whatsapp}`;
   <!-- POR QUÉ ELEGIRNOS -->
   <WhyUs />
 
+  <!-- FAQ -->
+  <section class="sec alt" id="faq">
+    <div class="wrap narrow">
+      <p class="kicker center">DUDAS</p>
+      <h2 class="center">Preguntas frecuentes</h2>
+      <div class="faq">
+        {faqs.map((f) => (
+          <details><summary>{f.q}</summary><p>{f.a}</p></details>
+        ))}
+      </div>
+    </div>
+  </section>
+
   <section class="pdp-after">
     <p class="pdp-lead">Un solo conector que solda, aísla y sella contra el agua. Solo pelas, insertas y calientas.</p>
     <ul class="checks">
@@ -223,18 +236,6 @@ const wa = `https://wa.me/${site.whatsapp}`;
 
 
 
-  <!-- FAQ -->
-  <section class="sec alt" id="faq">
-    <div class="wrap narrow">
-      <p class="kicker center">DUDAS</p>
-      <h2 class="center">Preguntas frecuentes</h2>
-      <div class="faq">
-        {faqs.map((f) => (
-          <details><summary>{f.q}</summary><p>{f.a}</p></details>
-        ))}
-      </div>
-    </div>
-  </section>
 
   <!-- CTA FINAL -->
   <section class="sec dark center">
