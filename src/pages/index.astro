@@ -5,6 +5,7 @@ import Connector from '../components/Connector.astro';
 import BuyButton from '../components/BuyButton.astro';
 import Checkout from '../components/Checkout.astro';
 import Reviews from '../components/Reviews.astro';
+import WhyUs from '../components/WhyUs.astro';
 import logo from '../assets/logo.png';
 import { site, bundles, sizes, faqs, gallery } from '../config/site';
 
@@ -123,6 +124,9 @@ const wa = `https://wa.me/${site.whatsapp}`;
 
   <!-- RESEÑAS (solo si hay reales) -->
   <Reviews />
+
+  <!-- POR QUÉ ELEGIRNOS -->
+  <WhyUs />
 
   <section class="pdp-after">
     <p class="pdp-lead">Un solo conector que solda, aísla y sella contra el agua. Solo pelas, insertas y calientas.</p>
