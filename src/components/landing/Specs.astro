@@ -1,0 +1,67 @@
+---
+import { site, specs, wireSizes } from '../../config/site';
+const usos = ['Lanchas', 'Automóviles', 'Instalaciones de casa', 'Sistemas de audio', 'Proyectos eléctricos', 'Motos y remolques'];
+---
+<section class="sp">
+  <h2 class="sp-title">La gente habla de <span>{site.name}</span></h2>
+  <div class="sp-video">
+    <video src="/venta/prueba-tornillo.mp4" poster="/venta/prueba-tornillo.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Video: cable unido con TermoConecta resistiendo en una prensa"></video>
+  </div>
+
+  <div class="sp-card">
+    <h3>Especificaciones técnicas</h3>
+    <ul class="sp-list">
+      <li>
+        <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M14 22V6a4 4 0 0 1 8 0v16a7 7 0 1 1-8 0z"/><circle cx="18" cy="28" r="3"/><path d="M18 25V12M27 8h5M27 13h4M27 18h5"/></svg>
+        <div><b>Temp. mín. de contracción</b><span>{specs.shrinkTemp}</span></div>
+      </li>
+      <li>
+        <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h16v18a8 8 0 1 1-16 0z"/><circle cx="16" cy="29" r="3.5"/><path d="M16 25.5V12M20 8h4M20 13h4M33 12v20M29 28l4 4 4-4"/></svg>
+        <div><b>Temp. mín. de fusión de la soldadura</b><span>{specs.solderMelt}</span></div>
+      </li>
+      <li>
+        <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="4" width="22" height="5" rx="2"/><rect x="7" y="31" width="22" height="5" rx="2"/><path d="M11 9v22M25 9v22"/></svg>
+        <div><b>Material</b><span>{specs.material}</span></div>
+      </li>
+    </ul>
+
+    <h3 class="sp-h">Calibres de cable</h3>
+    <div class="sp-sizes">
+      {wireSizes.map((w) => (
+        <div class="sp-size" style={`--c:${w.color}`}>
+          <img src={w.img} alt={`Conector ${w.name.toLowerCase()}`} loading="lazy" width="120" height="120" />
+          <div><b>{w.name}</b><span>{w.awg} | {w.mm}</span></div>
+        </div>
+      ))}
+    </div>
+
+    <h3 class="sp-h">Ideal para</h3>
+    <ul class="sp-uses">{usos.map((u) => <li>{u}</li>)}</ul>
+  </div>
+</section>
+
+<style>
+  .sp { background: #f9efeb; padding: 5% 0.8% 6%; }
+  .sp > * { max-width: 1100px; margin-left: auto; margin-right: auto; }
+  .sp-title { text-align: center; font-size: clamp(20px, 4.4vw, 44px); font-weight: 700; color: #111; margin: 0 2% 3%; }
+  .sp-title span { color: #e8673f; }
+  .sp-video { border-radius: 12px; overflow: hidden; aspect-ratio: 1; background: #333; }
+  .sp-video video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .sp-card { background: #fff; border-radius: 14px; margin-top: 6.5%; padding: 6% 4.5% 5%; }
+  .sp-card h3 { font-size: clamp(18px, 3.6vw, 32px); font-weight: 700; color: #111; margin: 0 0 4.5%; }
+  .sp-h { margin-top: 9% !important; }
+  .sp-list { list-style: none; margin: 0; padding: 0 0 0 2.5%; display: grid; gap: clamp(10px, 2.4vw, 22px); }
+  .sp-list li { display: grid; grid-template-columns: clamp(34px, 7vw, 64px) 1fr; gap: clamp(12px, 5vw, 50px); align-items: center; }
+  .sp-list svg { width: 100%; height: auto; color: #e8673f; }
+  .sp-list b { display: block; font-size: clamp(14px, 2.9vw, 24px); color: #111; }
+  .sp-list span { display: block; font-size: clamp(13px, 2.5vw, 20px); color: #222; margin-top: 2px; }
+  .sp-sizes { display: grid; gap: clamp(14px, 2.8vw, 28px); }
+  .sp-size { display: grid; grid-template-columns: clamp(44px, 9vw, 90px) 1fr; gap: clamp(20px, 9vw, 100px); align-items: center; border: 2px solid var(--c); border-radius: 8px; padding: clamp(8px, 2vw, 18px) clamp(10px, 2vw, 20px); }
+  .sp-size:first-child { border-color: #dcdcdc; }
+  .sp-size img { width: 100%; height: auto; }
+  .sp-size b { display: block; font-size: clamp(15px, 3vw, 26px); color: var(--c); }
+  .sp-size:first-child b { color: #111; }
+  .sp-size span { display: block; font-size: clamp(13px, 2.5vw, 20px); color: #222; margin-top: 2px; }
+  .sp-uses { columns: 2; column-gap: 6%; margin: 0; padding: 0 0 0 4%; font-size: clamp(14px, 2.8vw, 22px); color: #111; line-height: 1.95; }
+  .sp-uses li { break-inside: avoid; }
+</style>

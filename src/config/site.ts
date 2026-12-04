@@ -86,6 +86,20 @@ export const videoReviews: {
   video: string; poster?: string; title: string; text: string; name: string; origin: string; stars?: number;
 }[] = [];
 
+// Especificaciones técnicas (página de venta). ⚠️ Verifica que coincidan con tu producto.
+export const specs = {
+  shrinkTemp: '80 °C / 176 °F',
+  solderMelt: '138 °C / 280 °F',
+  material: 'Tubo de poliolefina de doble pared',
+};
+// Calibres según la etiqueta de tu estuche.
+export const wireSizes = [
+  { name: 'Blanco', color: '#9aa0a6', img: '/venta/calibres/blanco.webp', awg: '26–24 AWG', mm: '0.25–0.34 mm²' },
+  { name: 'Rojo', color: '#e04848', img: '/venta/calibres/rojo.webp', awg: '22–18 AWG', mm: '0.5–1.0 mm²' },
+  { name: 'Azul', color: '#3d8fd1', img: '/venta/calibres/azul.webp', awg: '16–14 AWG', mm: '1.5–2.5 mm²' },
+  { name: 'Amarillo', color: '#e3cf2a', img: '/venta/calibres/amarillo.webp', awg: '12–10 AWG', mm: '4.0–6.0 mm²' },
+];
+
 // Guía de calibres. ⚠️ Verifica que coincida con tu producto.
 export const sizes = [
   { color: '#F4F4F4', name: 'Blanco', awg: '26–24 AWG', mm: '0.1–0.2 mm²', uso: 'Sensores, señales, LEDs' },
