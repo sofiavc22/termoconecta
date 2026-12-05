@@ -6,7 +6,7 @@
 
 export const site = {
   name: 'TermoConecta',
-  url: 'https://termoconecta.mx', // cámbialo por tu dominio
+  url: 'https://termoconecta.vercel.app', // cámbialo por tu dominio cuando lo tengas
   title: 'TermoConecta · Conectores termocontraíbles con soldadura',
   description:
     'Une cables en segundos: sin pinzas, sin cautín, sin cinta. Conectores con soldadura y sello a prueba de agua. Envíos a todo México.',

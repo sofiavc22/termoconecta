@@ -73,6 +73,8 @@ export const POST: APIRoute = async ({ request }) => {
         envio: 'FedEx gratis',
         email: c.email,
         telefono: `+52${c.phone}`,
+        nombre: name,
+        total_mxn: String(total),
       },
     });
     return json({ clientSecret: intent.client_secret });
