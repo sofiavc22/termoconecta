@@ -67,6 +67,7 @@ const pct = upsell?.compareAt ? Math.round((1 - upsell.price / upsell.compareAt)
 
     <h2 class="co-step co-mt">PASO 2: DATOS DE CONTACTO</h2>
     <input class="f" type="email" name="email" placeholder="Correo electrónico" autocomplete="email" required />
+    <p class="f-hint">Aquí te llegará la confirmación de tu pedido. Si no la ves, revisa tu carpeta de spam.</p>
 
     <h2 class="co-step co-mt">PASO 3: DIRECCIÓN DE ENVÍO</h2>
     <div class="row2">
@@ -389,4 +390,5 @@ const pct = upsell?.compareAt ? Math.round((1 - upsell.price / upsell.compareAt)
   .up:has(input:checked), .up:has(input:checked) .up-check, .up:has(input:checked) .up-save { animation: none; }
   .up:has(input:checked) { border-style: solid; border-color: #0a8a0a; background: #f0f9e8; }
   @media (prefers-reduced-motion: reduce) { .up, .up .up-check, .up-save { animation: none; } }
+  .f-hint { font-size: .8rem; color: #666; margin: .35rem 0 0; }
 </style>

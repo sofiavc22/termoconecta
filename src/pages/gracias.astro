@@ -8,6 +8,10 @@ const pk = import.meta.env.PUBLIC_STRIPE_PUBLISHABLE_KEY ?? '';
     <p class="ty-icon" data-icon>⏳</p>
     <h2 data-title>Revisando tu pago…</h2>
     <p data-msg>Un momento, por favor.</p>
+    <div class="ty-spam" data-spam hidden>
+      <p class="ty-spam-t">📩 ¿No ves nuestro correo?</p>
+      <p>Revisa tu carpeta de <b>Spam</b> o <b>Promociones</b>. Si está ahí, márcalo como <b>"No es spam"</b> y agrega <b>pedidos@termoconectamx.store</b> a tus contactos para recibir la guía de envío sin problemas.</p>
+    </div>
   </div>
 </Legal>
 
@@ -19,6 +23,7 @@ const pk = import.meta.env.PUBLIC_STRIPE_PUBLISHABLE_KEY ?? '';
     box.querySelector('[data-title]')!.textContent = title;
     box.querySelector('[data-msg]')!.textContent = msg;
   };
+  const spam = () => box.querySelector<HTMLElement>('[data-spam]')!.hidden = false;
   const q = new URLSearchParams(location.search);
   const secret = q.get('payment_intent_client_secret');
   const wa = `https://wa.me/${box.dataset.wa}`;
@@ -30,9 +35,11 @@ const pk = import.meta.env.PUBLIC_STRIPE_PUBLISHABLE_KEY ?? '';
     switch (pi?.status) {
       case 'succeeded':
         set('✅', '¡Gracias por tu compra!', 'Tu pago fue confirmado. Te enviamos el recibo a tu correo y te mandaremos la guía de FedEx cuando salga tu paquete.');
+        spam();
         break;
       case 'processing':
         set('⏳', 'Estamos procesando tu pago', 'Te avisaremos por correo en cuanto se confirme.');
+        spam();
         break;
       case 'requires_action':
         set('🧾', 'Tu ficha de pago está lista', 'Si elegiste OXXO, paga tu ficha antes de la fecha límite. En cuanto se refleje el pago, enviamos tu pedido.');
@@ -47,4 +54,7 @@ const pk = import.meta.env.PUBLIC_STRIPE_PUBLISHABLE_KEY ?? '';
   .ty { text-align: center; padding: 1rem 0 2rem; }
   .ty-icon { font-size: 3rem; margin: 0; }
   .ty h2 { margin: .5rem 0; }
+  .ty-spam { margin: 1.5rem auto 0; max-width: 520px; background: #fff8e1; border: 1px solid #f3d27a; border-radius: 10px; padding: .9rem 1.1rem; text-align: left; font-size: .95rem; }
+  .ty-spam p { margin: .3rem 0; }
+  .ty-spam-t { font-weight: 700; }
 </style>
