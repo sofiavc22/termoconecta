@@ -4,7 +4,7 @@ import { site } from '../config/site';
 const pk = import.meta.env.PUBLIC_STRIPE_PUBLISHABLE_KEY ?? '';
 ---
 <Legal title="Estado de tu pedido" hideNote>
-  <div class="ty" data-pk={pk} data-wa={site.whatsapp}>
+  <div class="ty" data-pk={pk} data-mail={site.email}>
     <p class="ty-icon" data-icon>⏳</p>
     <h2 data-title>Revisando tu pago…</h2>
     <p data-msg>Un momento, por favor.</p>
@@ -26,9 +26,9 @@ const pk = import.meta.env.PUBLIC_STRIPE_PUBLISHABLE_KEY ?? '';
   const spam = () => box.querySelector<HTMLElement>('[data-spam]')!.hidden = false;
   const q = new URLSearchParams(location.search);
   const secret = q.get('payment_intent_client_secret');
-  const wa = `https://wa.me/${box.dataset.wa}`;
+  const mail = box.dataset.mail;
   (async () => {
-    if (!secret || !box.dataset.pk) return set('ℹ️', 'Sin pedido que mostrar', 'Si hiciste una compra y tienes dudas, escríbenos por WhatsApp.');
+    if (!secret || !box.dataset.pk) return set('ℹ️', 'Sin pedido que mostrar', 'Si hiciste una compra y tienes dudas, escríbenos a ' + mail + '.');
     const stripe = await loadStripe(box.dataset.pk);
     const res = await stripe?.retrievePaymentIntent(secret);
     const pi = res?.paymentIntent;
@@ -45,7 +45,7 @@ const pk = import.meta.env.PUBLIC_STRIPE_PUBLISHABLE_KEY ?? '';
         set('🧾', 'Tu ficha de pago está lista', 'Si elegiste OXXO, paga tu ficha antes de la fecha límite. En cuanto se refleje el pago, enviamos tu pedido.');
         break;
       default:
-        set('⚠️', 'El pago no se completó', 'No se hizo ningún cargo. Puedes intentarlo de nuevo o escribirnos por WhatsApp: ' + wa);
+        set('⚠️', 'El pago no se completó', 'No se hizo ningún cargo. Puedes intentarlo de nuevo o escribirnos a ' + mail + '.');
     }
   })();
 </script>

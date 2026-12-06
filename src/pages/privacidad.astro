@@ -1,8 +1,30 @@
 ---
 import Legal from '../layouts/Legal.astro';
 import { site } from '../config/site';
+const mail = site.email;
 ---
 <Legal title="Aviso de privacidad">
-  <p>{site.name} es responsable del tratamiento de los datos personales que nos proporcionas (nombre, dirección, teléfono y correo), los cuales usamos únicamente para procesar y enviar tu pedido y darte atención.</p>
-  <p>Puedes ejercer tus derechos ARCO escribiendo a <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+  <p>Última actualización: diciembre de 2026.</p>
+
+  <h2>1. Responsable</h2>
+  <p><b>{site.legal.name}</b>, con domicilio en {site.legal.address}, es responsable del tratamiento de tus datos personales, conforme a la Ley Federal de Protección de Datos Personales en Posesión de los Particulares. Contacto: <a href={`mailto:${mail}`}>{mail}</a>.</p>
+
+  <h2>2. Datos que recabamos</h2>
+  <p>Cuando haces un pedido recabamos tu nombre, correo electrónico, teléfono y dirección de envío. No recabamos datos personales sensibles. Los datos de tu tarjeta los recibe y procesa directamente Stripe; nosotros no los vemos ni los guardamos.</p>
+
+  <h2>3. Para qué usamos tus datos</h2>
+  <p><b>Finalidades necesarias:</b> procesar tu pago, preparar y enviar tu pedido, mandarte la confirmación y el número de guía, atender dudas, devoluciones y garantías, y cumplir obligaciones legales.</p>
+  <p><b>Finalidades adicionales:</b> enviarte promociones o novedades de {site.name}. Si no quieres recibirlas, escríbenos a <a href={`mailto:${mail}`}>{mail}</a>; negarte no afecta tu compra.</p>
+
+  <h2>4. Con quién compartimos tus datos</h2>
+  <p>Solo con los proveedores que necesitamos para completar tu pedido: Stripe (procesamiento de pagos), FedEx (entrega de tu paquete) y nuestro proveedor de envío de correos electrónicos. Estas transferencias no requieren tu consentimiento por ser necesarias para cumplir la compra. No vendemos ni rentamos tus datos.</p>
+
+  <h2>5. Tus derechos ARCO</h2>
+  <p>Puedes acceder a tus datos, rectificarlos, cancelarlos u oponerte a su uso (derechos ARCO), así como revocar tu consentimiento. Envía tu solicitud a <a href={`mailto:${mail}`}>{mail}</a> con tu nombre, el correo con el que compraste, el derecho que quieres ejercer y una copia de tu identificación. Te responderemos en un máximo de 20 días hábiles.</p>
+
+  <h2>6. Cookies</h2>
+  <p>Este sitio usa las cookies necesarias para funcionar y procesar pagos de forma segura. Puedes desactivarlas en tu navegador, aunque algunas funciones podrían no estar disponibles.</p>
+
+  <h2>7. Cambios a este aviso</h2>
+  <p>Cualquier cambio a este aviso de privacidad se publicará en esta página.</p>
 </Legal>

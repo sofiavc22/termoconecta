@@ -13,7 +13,6 @@ const { title, hideNote = false } = Astro.props;
   </div></header>
   <main class="wrap narrow legal">
     <h1>{title}</h1>
-    {!hideNote && <p class="todo">Texto de ejemplo. Revísalo y ajústalo a cómo opera tu negocio antes de publicar.</p>}
     <slot />
     <p><a href="/">← Volver al inicio</a></p>
   </main>

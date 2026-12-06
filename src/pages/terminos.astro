@@ -7,7 +7,7 @@ import { site, upsell } from '../config/site';
   <p>Estos términos regulan las compras que hagas en este sitio de <b>{site.name}</b>. Al realizar un pedido, aceptas estos términos y nuestro <a href="/privacidad">Aviso de privacidad</a>.</p>
 
   <h2>1. Quién vende</h2>
-  <p>Este sitio es operado por <b>[NOMBRE O RAZÓN SOCIAL]</b>, con RFC <b>[RFC]</b> y domicilio en <b>[DOMICILIO]</b>, México. Contacto: <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+  <p>Este sitio es operado por <b>{site.legal.name}</b>, con domicilio en {site.legal.address}, México. Contacto: <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
 
   <h2>2. Productos</h2>
   <p>Vendemos conectores termorretráctiles con soldadura y accesorios. Las imágenes son ilustrativas; los colores y la cantidad de piezas por calibre pueden variar ligeramente. Las especificaciones de cada kit se indican en la página del producto.</p>
@@ -23,7 +23,7 @@ import { site, upsell } from '../config/site';
   )}
 
   <h2>5. Envíos</h2>
-  <p>Enviamos sin costo por FedEx a toda la República Mexicana. Al despachar tu pedido te enviamos el número de guía. Los tiempos de entrega dependen de la paquetería y de tu ubicación. Consulta la página de <a href="/envios">Envíos</a>.</p>
+  <p>Enviamos sin costo por FedEx a toda la República Mexicana. Al despachar tu pedido te enviamos el número de guía. Tu pedido llega normalmente en {site.delivery}. Consulta la página de <a href="/envios">Envíos</a>.</p>
 
   <h2>6. Devoluciones y garantía de 30 días</h2>
   <p>Si no quedas satisfecho, tienes 30 días naturales desde que recibes tu pedido para solicitar un reembolso o un reemplazo. Consulta el procedimiento en <a href="/devoluciones">Devoluciones y garantía</a>. Esta garantía no sustituye los derechos que te otorga la Ley Federal de Protección al Consumidor.</p>

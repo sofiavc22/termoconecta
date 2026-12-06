@@ -15,8 +15,12 @@ export const site = {
   topbar: 'ENVÍO GRATIS A TODO MÉXICO · PAGO SEGURO',
 
   // Contacto
-  whatsapp: '5215500000000', // formato: 52 + 1 + 10 dígitos, sin espacios
-  email: 'hola@termoconecta.mx',
+  email: 'contacto@termoconectamx.store',
+  legal: {
+    name: 'Conectores Termoconecta Mx',
+    address: 'Blvd. Miguel de Cervantes Saavedra 303 (esquina con Presa Falcón), colonia Ampliación Granada, alcaldía Miguel Hidalgo, C.P. 11529, Ciudad de México',
+  },
+  delivery: '3 a 5 días hábiles',
   horario: 'Lun a Vie, 9:00 a 18:00 (hora del centro)',
 
   // Calificación REAL de tu tienda. Mientras sea null, la fila no se muestra.
@@ -67,7 +71,7 @@ export const upsell = {
   image: '/productos/pistola.webp',
 } as null | { id: string; name: string; price: number; compareAt: number | null; image: string };
 
-// Link de pago. Vacío = el botón abre WhatsApp con el pedido ya escrito.
+// Link de pago externo (no se usa; el pago es con Stripe).
 export const checkoutUrl = '';
 
 // Página de venta (/): galería propia. Vacía = usa la misma del checkout.
@@ -144,14 +148,14 @@ export const faqs = [
   },
   {
     q: '¿De verdad son a prueba de agua?',
-    a: 'Los anillos de adhesivo en los extremos se derriten y sellan el empalme contra humedad, polvo y sal. Son ideales para autos, motos, lanchas y exteriores.',
+    a: 'Los anillos de adhesivo en los extremos se derriten y sellan el empalme contra humedad, polvo y sal. Son ideales para autos, motos, botes y exteriores.',
   },
   {
     q: '¿Cuánto tarda el envío?',
-    a: 'Enviamos a toda la República. Normalmente llega en 2 a 6 días hábiles según tu ciudad; te mandamos número de guía al despachar.',
+    a: 'Enviamos a toda la República. Tu pedido llega en 3 a 5 días hábiles; te mandamos número de guía al despachar.',
   },
   {
     q: '¿Puedo devolverlo?',
-    a: 'Sí. Si no quedas satisfecho tienes 30 días para solicitar tu devolución. Escríbenos por WhatsApp o correo y te ayudamos.',
+    a: 'Sí. Si no quedas satisfecho tienes 30 días para solicitar tu devolución. Escríbenos a contacto@termoconectamx.store y te ayudamos.',
   },
 ];

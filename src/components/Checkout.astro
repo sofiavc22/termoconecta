@@ -8,7 +8,7 @@ const estados = ['Aguascalientes','Baja California','Baja California Sur','Campe
 const pct = upsell?.compareAt ? Math.round((1 - upsell.price / upsell.compareAt) * 100) : 0;
 ---
 <section class="co" id="paquetes" data-pk={pk}
-  data-wa={site.whatsapp} data-brand={site.name} data-checkout={checkoutUrl}
+  data-brand={site.name} data-checkout={checkoutUrl}
   data-bundles={JSON.stringify(bundles.map(({ id, name, price }) => ({ id, name, price })))}
   data-upsell={upsell ? JSON.stringify({ name: upsell.name, price: upsell.price }) : ''}>
   <form class="co-box" novalidate>
@@ -94,7 +94,7 @@ const pct = upsell?.compareAt ? Math.round((1 - upsell.price / upsell.compareAt)
     <p class="co-secure">Todas las transacciones son seguras y encriptadas.</p>
     {pk
       ? <div class="pay" data-pay><p class="pay-loading">Cargando métodos de pago…</p></div>
-      : <p class="pay-off">Pago en línea próximamente. Por ahora, al dar clic en comprar te atendemos por WhatsApp.</p>}
+      : <p class="pay-off">El pago en línea no está disponible en este momento. Escríbenos a {site.email} para hacer tu pedido.</p>}
 
     <div class="co-total">
       <span>Total</span>
@@ -231,18 +231,8 @@ const pct = upsell?.compareAt ? Math.round((1 - upsell.price / upsell.compareAt)
       const { b, gift, total } = state();
       const d = data();
 
-      // Con Stripe configurado nunca se manda a WhatsApp.
-      if (pk && !(await setupStripe())) {
+      if (!(await setupStripe()) || !stripe || !elements) {
         return showErr('No se pudo cargar el formulario de pago. Recarga la página e inténtalo de nuevo.');
-      }
-      // Sin Stripe configurado: pedido por WhatsApp
-      if (!pk || !stripe || !elements) {
-        const msg = `Hola, quiero comprar en ${root.dataset.brand}:\n• ${b.name} — ${fmt(b.price)} MXN` +
-          (gift && up ? `\n• ${up.name} — ${up.price === 0 ? 'GRATIS (regalo)' : fmt(up.price) + ' MXN'}` : '') +
-          `\nTotal: ${fmt(total)} MXN (envío gratis por FedEx)` +
-          `\n\nEnviar a: ${d.firstName} ${d.lastName}, ${d.street}, ${d.colonia}, ${d.city}, ${d.state}, CP ${d.postalCode}. Tel ${d.phone}. ${d.email}`;
-        window.open(`https://wa.me/${root.dataset.wa}?text=${encodeURIComponent(msg)}`, '_blank');
-        return;
       }
 
       buy.disabled = true;
