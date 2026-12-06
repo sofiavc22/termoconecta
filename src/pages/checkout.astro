@@ -67,7 +67,7 @@ const comparativa = [
         </div>
         <div class="code-box">
           <svg class="tag" viewBox="0 0 24 24" aria-hidden="true"><path fill="#3DBE6B" d="M2 12.6V3a1 1 0 0 1 1-1h9.6a1 1 0 0 1 .7.3l8.4 8.4a1 1 0 0 1 0 1.4l-9.6 9.6a1 1 0 0 1-1.4 0L2.3 13.3a1 1 0 0 1-.3-.7Z"/><circle cx="7" cy="7" r="1.8" fill="#fff"/></svg>
-          <p>Tu código de descuento ya se aplicó: <b>{site.promo.code}</b></p>
+          <p>Oferta del día: tu código de descuento ya se aplicó: <b>{site.promo.code}</b></p>
         </div>
       </div>
     </div>
@@ -148,11 +148,12 @@ const comparativa = [
     // Contador
     const promo = document.querySelector<HTMLElement>('[data-ends]');
     if (promo) {
-      const end = new Date(promo.dataset.ends!).getTime();
+      const ends = promo.dataset.ends!;
+      const nextEnd = () => ends === 'diario' ? (() => { const off = 6 * 3600e3; return (Math.floor((Date.now() - off) / 864e5) + 1) * 864e5 + off; })() : new Date(ends).getTime();
       const timer = promo.querySelector<HTMLElement>('[data-timer]')!;
       const p = (n: number) => String(n).padStart(2, '0');
       const tick = () => {
-        const s = Math.max(0, Math.floor((end - Date.now()) / 1000));
+        const s = Math.max(0, Math.floor((nextEnd() - Date.now()) / 1000));
         if (s === 0) { timer.remove(); return; }
         const boxes = promo.querySelectorAll('.tbox');
         const set = (i: number, v: number, l: string) => {

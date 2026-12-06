@@ -34,7 +34,8 @@ export const site = {
 
   promo: {
     code: 'TERMO50',
-    endsAt: '2026-12-31T23:59:00-06:00',
+    // Oferta del día: el contador termina cada día a medianoche (hora de Ciudad de México).
+    endsAt: 'diario',
   } as null | { code: string; endsAt: string },
 };
 

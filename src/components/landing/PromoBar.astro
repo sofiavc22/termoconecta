@@ -3,7 +3,7 @@ import { site } from '../../config/site';
 const ends = site.promo?.endsAt ?? '';
 ---
 <div class="pb" data-pb-ends={ends}>
-  <p class="pb-text"><span aria-hidden="true">🎄</span> PROMO DE NAVIDAD <span aria-hidden="true">🎁</span><br />HASTA 50% DE DESCUENTO<br />+ PISTOLA DE CALOR GRATIS</p>
+  <p class="pb-text"><span aria-hidden="true">🎄</span> OFERTA DEL DÍA <span aria-hidden="true">🎁</span><br />HASTA 50% DE DESCUENTO<br />+ PISTOLA DE CALOR GRATIS</p>
   {ends && (
     <div class="pb-timer" data-pb-timer>
       <div><b data-pb="0">00</b><small>HRS</small></div>
@@ -19,12 +19,12 @@ const ends = site.promo?.endsAt ?? '';
   const bar = document.querySelector<HTMLElement>('[data-pb-ends]');
   const ends = bar?.dataset.pbEnds;
   if (bar && ends) {
-    const end = new Date(ends).getTime();
+    const nextEnd = () => ends === 'diario' ? (() => { const off = 6 * 3600e3; return (Math.floor((Date.now() - off) / 864e5) + 1) * 864e5 + off; })() : new Date(ends).getTime();
     const p = (n: number) => String(n).padStart(2, '0');
     const nums = bar.querySelectorAll<HTMLElement>('[data-pb]');
     const labels = bar.querySelectorAll<HTMLElement>('.pb-timer small');
     const tick = () => {
-      const s = Math.max(0, Math.floor((end - Date.now()) / 1000));
+      const s = Math.max(0, Math.floor((nextEnd() - Date.now()) / 1000));
       if (s === 0) { bar.querySelector('[data-pb-timer]')?.remove(); return; }
       const v = s >= 86400
         ? [[Math.floor(s / 86400), 'DÍAS'], [Math.floor((s % 86400) / 3600), 'HRS'], [Math.floor((s % 3600) / 60), 'MIN']]
