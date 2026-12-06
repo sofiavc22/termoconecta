@@ -21,7 +21,7 @@ const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
 const shell = (title: string, body: string) => `<!doctype html><html lang="es"><body style="margin:0;background:#f4f6f9;font-family:Arial,Helvetica,sans-serif;color:#222">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:24px 12px">
 <table role="presentation" width="100%" style="max-width:560px;background:#fff;border-radius:12px;overflow:hidden">
-<tr><td align="center" style="padding:22px 20px 10px"><img src="${site.url}/logo-termoconecta.png" width="200" alt="${site.name}" style="display:block;width:200px;height:auto"></td></tr>
+<tr><td align="center" style="padding:22px 20px 10px"><img src="${site.url}/logo-termoconecta-720.png" width="200" alt="${site.name}" style="display:block;width:200px;height:auto"></td></tr>
 <tr><td style="padding:6px 28px 4px"><h1 style="font-size:22px;margin:0 0 14px;color:#0b1b33">${title}</h1>${body}</td></tr>
 <tr><td style="padding:18px 28px 26px;font-size:12px;color:#8a94a6;border-top:1px solid #eee">${site.name} · Envío gratis por FedEx a todo México · Garantía de 30 días</td></tr>
 </table></td></tr></table></body></html>`;
