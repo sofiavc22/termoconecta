@@ -24,7 +24,7 @@ export const POST: APIRoute = async ({ request }) => {
 
   const bundle = bundles.find((b) => b.id === body.bundle);
   if (!bundle) return json({ error: 'Elige un paquete.' }, 400);
-  const gift = Boolean(body.gift) && upsell !== null;
+  const gift = bundle.gift && upsell !== null;
 
   const c = {
     email: str(body.email),

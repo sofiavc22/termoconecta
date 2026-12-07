@@ -55,15 +55,14 @@ export const gallery: { src: string; alt: string; video?: boolean; poster?: stri
 // que de verdad hayas cobrado; si no tienes, pon null y no se muestra.
 // Todos incluyen envío gratis por FedEx.
 export const bundles = [
-  { id: 'kit50', name: 'Kit 50 pzas.', pieces: 50, price: 449, compareAt: 898 as number | null },
-  { id: 'kit100', name: 'Kit 100 pzas.', pieces: 100, price: 599, compareAt: 1198 as number | null },
-  { id: 'kit250', name: 'Kit 250 pzas.', pieces: 250, price: 799, compareAt: 1598 as number | null },
-  { id: 'kit500', name: 'Kit 500 pzas.', pieces: 500, price: 999, compareAt: 1998 as number | null },
+  { id: 'kit50', name: 'Kit 50 pzas.', pieces: 50, price: 299, compareAt: 598 as number | null, gift: false },
+  { id: 'kit100', name: 'Kit 100 pzas.', pieces: 100, price: 499, compareAt: 998 as number | null, gift: false },
+  { id: 'kit250', name: 'Kit 250 pzas.', pieces: 250, price: 699, compareAt: 1398 as number | null, gift: false },
+  { id: 'kit500', name: 'Kit 500 pzas.', pieces: 500, price: 999, compareAt: 1998 as number | null, gift: true },
 ];
 export const defaultBundle = 'kit500';
 
-// Regalo con cualquier paquete. price: 0 = GRATIS. `compareAt` = su precio normal.
-// null = no se muestra.
+// Regalo incluido en los paquetes con `gift: true` (solo el Kit 500). `compareAt` = su precio normal.
 export const upsell = {
   id: 'pistola',
   name: 'Pistola de Calor TermoConecta',
@@ -137,7 +136,7 @@ export const faqs = [
   },
   {
     q: '¿Necesito comprar una pistola de calor?',
-    a: 'No. Te regalamos la Pistola de Calor TermoConecta de 300 W (precio normal $199 MXN) con la compra de cualquier paquete. Solo marca la casilla del regalo al hacer tu pedido.',
+    a: 'Si compras el Kit 500, te regalamos la Pistola de Calor TermoConecta de 300 W (precio normal $199 MXN), ya incluida en tu pedido. Con los otros kits puedes usar cualquier pistola de calor o, en emergencia, un encendedor.',
   },
   {
     q: '¿Con qué los caliento?',

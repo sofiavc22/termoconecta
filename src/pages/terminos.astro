@@ -19,7 +19,7 @@ import { site, upsell } from '../config/site';
   <h2>4. Promociones</h2>
   <p>Las promociones y descuentos son válidos durante el periodo indicado en el sitio (la oferta del día vence a las 23:59, hora de la Ciudad de México) o hasta agotar existencias, lo que ocurra primero, y no son acumulables salvo que se indique lo contrario.</p>
   {upsell && upsell.price === 0 && (
-    <p>La {upsell.name} de regalo se entrega sin costo con la compra de cualquier paquete, una por pedido, si marcas la casilla correspondiente al hacer tu compra. Su precio normal de referencia es de ${upsell.compareAt} MXN.</p>
+    <p>La {upsell.name} de regalo se entrega sin costo con la compra del Kit 500, una por pedido. Su precio normal de referencia es de ${upsell.compareAt} MXN.</p>
   )}
 
   <h2>5. Envíos</h2>
