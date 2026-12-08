@@ -4,6 +4,7 @@ import PromoBar from '../components/landing/PromoBar.astro';
 import Footer from '../components/landing/Footer.astro';
 import Seal from '../components/Seal.astro';
 import { site, photoReviews, bundles } from '../config/site';
+import '../styles/listicle.css';
 
 const from = Math.min(...bundles.map((b) => b.price));
 const mxn = (n: number) => '$' + n.toLocaleString('es-MX');
@@ -71,7 +72,7 @@ const reasons: Reason[] = [
     <div class="lc-prog" aria-hidden="true"><span data-prog></span></div>
   </header>
 
-  <main>
+  <main class="lc-main">
     <article class="lc-intro">
       <h1>7 razones por las que TermoConecta está reemplazando a las pinzas de crimpar, el cautín y la cinta de aislar</h1>
       <p>Tienes pinzas de crimpar, un cautín y un rollo de cinta… y aun así tus empalmes se aflojan, se sulfatan o se despegan. TermoConecta resuelve lo que ninguno de ellos hace: <b>suelda, aísla y sella la conexión en un solo paso</b>, solo con calor.</p>
@@ -158,64 +159,3 @@ const reasons: Reason[] = [
     new IntersectionObserver((es) => es.forEach((e) => (e.isIntersecting ? play() : v.pause()))).observe(v);
   });
 </script>
-
-<style>
-  :root { --lc-ink: #14213d; --lc-orange: #f0712f; }
-  .lc-top { position: sticky; top: 0; z-index: 30; }
-  .lc-head { background: #fff; border-bottom: 1px solid #eee; padding: 12px 16px 10px; text-align: center; }
-  .lc-logo img { width: 190px; height: auto; display: inline-block; }
-  .lc-prog { max-width: 850px; margin: 10px auto 0; height: 7px; border-radius: 99px; background: #e6e9ef; overflow: hidden; }
-  .lc-prog span { display: block; height: 100%; width: 0; background: var(--lc-orange); border-radius: 99px; transition: width .1s linear; }
-
-  main { color: var(--lc-ink); }
-  .lc-intro { max-width: 760px; margin: 0 auto; padding: 32px 18px 10px; }
-  .lc-intro h1 { font-size: clamp(26px, 5.2vw, 40px); line-height: 1.2; font-weight: 700; margin: 0 0 18px; }
-  .lc-intro p { font-size: clamp(16px, 2.4vw, 19px); line-height: 1.65; margin: 0 0 14px; color: #2b3446; }
-  .lc-note { background: #fff3ec; border-left: 4px solid var(--lc-orange); padding: 12px 16px; border-radius: 4px; }
-  .lc-author { display: inline-flex; align-items: center; gap: 12px; border: 1px solid #e3e3e3; border-radius: 10px; padding: 10px 16px 10px 10px; margin-top: 6px; }
-  .lc-author img { width: 56px; height: 56px; object-fit: cover; border-radius: 50%; border: 1px solid #eee; background: #fff; }
-  .lc-author b { display: block; font-size: 15px; }
-  .lc-author span { font-size: 13px; color: var(--lc-orange); font-weight: 700; }
-
-  .lc-list { max-width: 900px; margin: 0 auto; padding: 20px 18px 40px; display: grid; gap: 48px; }
-  .lc-item { display: grid; gap: 18px; align-items: center; }
-  .lc-media img, .lc-media video { width: 100%; height: auto; display: block; border-radius: 12px; aspect-ratio: 1; object-fit: cover; background: #f3f3f3; }
-  .lc-media :global(.lc-seal) { width: 70%; max-width: 260px; height: auto; display: block; margin: 0 auto; filter: drop-shadow(0 4px 8px rgba(0,0,0,.2)); }
-  .lc-txt h2 { font-size: clamp(24px, 4.4vw, 32px); line-height: 1.25; font-weight: 700; margin: 0 0 14px; }
-  .lc-txt p { font-size: clamp(16px, 2.3vw, 18px); line-height: 1.65; margin: 0 0 14px; color: #2b3446; }
-  @media (min-width: 760px) {
-    .lc-item { grid-template-columns: 1fr 1fr; gap: 48px; }
-  }
-
-  .lc-rev { background: #fdf6f0; padding: 48px 14px; }
-  .lc-rev h2 { text-align: center; font-size: clamp(24px, 4.2vw, 34px); line-height: 1.25; max-width: 900px; margin: 0 auto 28px; }
-  .lc-rev-grid { max-width: 1050px; margin: 0 auto; display: grid; gap: 20px; }
-  @media (min-width: 760px) { .lc-rev-grid { grid-template-columns: repeat(3, 1fr); align-items: start; } }
-  .lc-card { background: #fff; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,.08); padding: 12px 14px 20px; text-align: center; }
-  .lc-card img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 10px; display: block; }
-  .lc-card h3 { margin: 14px 0 4px; font-size: 19px; }
-  .lc-ok { margin: 0; color: #2f9e4f; font-weight: 700; font-size: 14px; }
-  .lc-stars { margin: 6px 0 10px; color: #f5b400; font-size: 22px; letter-spacing: 2px; }
-  .lc-rtext { margin: 0; font-size: 15px; line-height: 1.6; color: #333; }
-
-  .lc-offer { padding: 48px 14px 60px; }
-  .lc-box { position: relative; max-width: 900px; margin: 0 auto; border: 1.5px dashed #ccc; border-radius: 10px; padding: 34px 18px 24px; display: grid; gap: 20px; align-items: center; }
-  @media (min-width: 760px) { .lc-box { grid-template-columns: 1fr 1fr; padding: 40px 28px 30px 0; } .lc-offer-img { border-radius: 0 !important; } }
-  .lc-badge { position: absolute; top: -17px; left: 50%; transform: translateX(-50%); background: #d63131; color: #fff; font-weight: 700; font-size: 15px; padding: 6px 16px; border-radius: 6px; white-space: nowrap; }
-  .lc-offer-img { width: 100%; height: auto; display: block; border-radius: 10px; }
-  .lc-offer-txt { text-align: center; }
-  .lc-kicker { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 700; letter-spacing: .06em; margin: 0 0 10px; }
-  .lc-kicker::before, .lc-kicker::after { content: ''; flex: 1; height: 1px; background: #ddd; }
-  .lc-offer h2 { font-size: clamp(28px, 4.6vw, 38px); line-height: 1.15; margin: 0 0 12px; font-weight: 700; }
-  .lc-offer h2 span { color: var(--lc-orange); }
-  .lc-sub { font-size: 15px; line-height: 1.5; color: #333; margin: 0 0 16px; }
-  .lc-btn { display: flex; justify-content: center; align-items: center; gap: 10px; text-decoration: none; color: #fff; border-radius: 10px; font-weight: 700; font-size: clamp(18px, 2.6vw, 22px); padding: 18px 12px; }
-  .lc-pill { background: #f4f4f4; border-radius: 6px; padding: 10px; font-size: 14px; margin: 10px 0 12px; color: #333; }
-  .lc-fine { font-size: 13px; color: #333; margin: 0; }
-
-  .lc-sticky { position: fixed; left: 50%; bottom: 12px; transform: translate(-50%, 140%); width: min(850px, calc(100% - 24px)); z-index: 40;
-    background: #57b85a; color: #fff; text-decoration: none; text-align: center; font-weight: 700; font-size: clamp(14px, 2.6vw, 22px);
-    padding: 14px 10px; border-radius: 8px; box-shadow: 0 6px 18px rgba(0,0,0,.25); transition: transform .3s ease; letter-spacing: .02em; }
-  .lc-sticky.on { transform: translate(-50%, 0); }
-  .lc-sticky:hover { background: #4aa64d; }
-</style>

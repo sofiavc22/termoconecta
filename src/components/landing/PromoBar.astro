@@ -1,9 +1,10 @@
 ---
 import { site } from '../../config/site';
 const ends = site.promo?.endsAt ?? '';
+const { lines = ['HASTA 50% DE DESCUENTO', '+ PISTOLA DE CALOR GRATIS EN EL KIT 500'] } = Astro.props as { lines?: string[] };
 ---
 <div class="pb" data-pb-ends={ends}>
-  <p class="pb-text"><span aria-hidden="true">🎄</span> OFERTA DEL DÍA <span aria-hidden="true">🎁</span><br />HASTA 50% DE DESCUENTO<br />+ PISTOLA DE CALOR GRATIS EN EL KIT 500</p>
+  <p class="pb-text"><span aria-hidden="true">🎄</span> OFERTA DEL DÍA <span aria-hidden="true">🎁</span>{lines.map((l) => <><br />{l}</>)}</p>
   {ends && (
     <div class="pb-timer" data-pb-timer>
       <div><b data-pb="0">00</b><small>HRS</small></div>

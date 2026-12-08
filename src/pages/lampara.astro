@@ -1,0 +1,167 @@
+---
+import Base from '../layouts/Base.astro';
+import PromoBar from '../components/landing/PromoBar.astro';
+import Footer from '../components/landing/Footer.astro';
+import Seal from '../components/Seal.astro';
+import { site } from '../config/site';
+import { lampara } from '../config/lampara';
+import '../styles/listicle.css';
+
+const buy = lampara.buyUrl || '#oferta';
+const img = lampara.images;
+
+type Reason = { t: string; body: string[]; key?: string; hint?: string; seal?: boolean };
+const reasons: Reason[] = [
+  {
+    t: 'Dóblala, fíjala y recupera tus dos manos',
+    body: [
+      'Rodéala alrededor de lo que estorba, apunta la luz al tornillo o al cable y regresa las dos manos al trabajo. Se queda donde la dejas hasta que <em>tú</em> la muevas: sin sostenerla, sin volver a apuntarla y sin que se resbale de la salpicadera a media reparación.',
+    ],
+    key: 'r1', hint: 'Video o foto: la lámpara doblada alumbrando dentro del cofre',
+  },
+  {
+    t: 'No necesitas más lámparas: necesitas una que se quede quieta',
+    body: [
+      'No te falta luz. Te falta una forma de dejarla donde está el trabajo. Por eso el cajón está lleno de lámparas y <em>aun así</em> terminas sosteniendo la linterna con la boca o con el codo.',
+    ],
+    key: 'r2', hint: 'Foto: mecánico sosteniendo una linterna con la boca',
+  },
+  {
+    t: 'Se dobla alrededor de lo que estorba',
+    body: [
+      'La linterna te ocupa una mano. La de cabeza alumbra a donde miras, no a donde trabajas. La de imán necesita metal limpio y en el ángulo correcto, y detrás del tablero eso no existe.',
+      'Su cuerpo flexible toma forma de gancho, de U o de S <b>y se queda así</b>: <em>colocas</em> la luz como una herramienta en lugar de <em>sostenerla</em> como linterna.',
+    ],
+    key: 'r3', hint: 'Fotos: la lámpara en forma de gancho, U y S en distintos motores',
+  },
+  {
+    t: 'Por fin ves lo que estás haciendo',
+    body: [
+      'Luz fija en el punto y las dos manos libres: conectas bien a la primera, notas la cuerda barrida antes de apretar y encuentras la fuga que se te habría pasado.',
+      'Buena luz en el trabajo es la diferencia entre arreglarlo una vez o desarmarlo dos veces.',
+    ],
+    key: 'r4', hint: 'Foto: la lámpara iluminando de cerca una pieza del motor',
+  },
+  {
+    t: 'Una sola lámpara para el cofre, el centro de carga, el tapanco y debajo del fregadero',
+    body: [
+      'Se mete detrás del motor, se acuesta en la salpicadera, se cuelga del tubo bajo el fregadero, alumbra el centro de carga y te acompaña al clima, al tapanco, la camioneta, el remolque y el bote. Una herramienta en lugar de tres a medias ocupando tu banco de trabajo.',
+    ],
+    key: 'r5', hint: 'Collage: motor, fregadero, centro de carga y tapanco',
+  },
+  {
+    t: 'Cuesta menos que llenar el tanque',
+    body: [
+      'Por menos de lo que te cuesta un tanque de gasolina tienes una lámpara hecha para el trabajo de todos los días en el taller y en la casa. Es la herramienta que vas a usar en cada reparación.',
+    ],
+    key: 'r6', hint: 'Foto: la lámpara en fondo blanco, en la mano',
+  },
+  {
+    t: 'Pruébala en tu próximo trabajo, sin riesgo',
+    body: [
+      'Úsala en el trabajo más apretado y oscuro que tengas pendiente. Si no se gana su lugar en tu caja de herramientas, tienes <b>30 días</b> para pedir tu reembolso completo. Lo único que arriesgas es otra noche con la linterna en la boca.',
+    ],
+    seal: true,
+  },
+];
+const isVideo = (s: string) => /\.(mp4|webm|mov)$/i.test(s);
+---
+<Base title={`7 razones por las que la ${lampara.name} está reemplazando a la linterna, la lámpara de cabeza y la barra magnética`}>
+  <div class="lc-top"><PromoBar lines={['PRECIO ESPECIAL SOLO POR HOY']} /></div>
+
+  <header class="lc-head">
+    <a href="/" class="lc-logo"><img src="/logo-termoconecta-720.webp" alt={site.name} width="720" height="240" /></a>
+    <div class="lc-prog" aria-hidden="true"><span data-prog></span></div>
+  </header>
+
+  <main class="lc-main">
+    <article class="lc-intro">
+      <h1>7 razones por las que la {lampara.name} está reemplazando a la linterna, la lámpara de cabeza y la barra magnética</h1>
+      <p>Tienes linterna, lámpara de cabeza y hasta una barra con imán pegada a la caja de herramientas… y aun así terminas sosteniendo la luz con la boca. Esta lámpara resuelve lo que ninguna de ellas hace: <b>se dobla para entrar en el hueco, apunta la luz justo donde trabajas y se queda ahí</b> mientras usas las dos manos.</p>
+      <p>Por eso está reemplazando a las tres.</p>
+      <p class="lc-note"><b>Nota:</b> lee esto ANTES de comprar otra lámpara de trabajo.</p>
+      <div class="lc-author">
+        <img src="/favicon.png" alt="" width="256" height="256" />
+        <div><b>Equipo {site.name}</b><span>Herramientas para el taller</span></div>
+      </div>
+    </article>
+
+    <section class="lc-list">
+      {reasons.map((r, i) => {
+        const src = r.key ? img[r.key] : '';
+        return (
+          <div class="lc-item">
+            <div class="lc-media">
+              {r.seal ? <Seal class="lc-seal" uid="lp" />
+                : src && isVideo(src) ? <video src={src} autoplay muted loop playsinline preload="metadata"></video>
+                : src ? <img src={src} alt={r.t} loading="lazy" width="1200" height="1200" />
+                : <div class="lc-ph"><span>📷 Foto pendiente</span><small>{r.hint}</small></div>}
+            </div>
+            <div class="lc-txt">
+              <h2>{i + 1}. {r.t}</h2>
+              {r.body.map((p) => <p set:html={p} />)}
+            </div>
+          </div>
+        );
+      })}
+    </section>
+
+    {lampara.reviews.length > 0 && (
+      <section class="lc-rev">
+        <h2>Esto dicen nuestros clientes</h2>
+        <div class="lc-rev-grid">
+          {lampara.reviews.slice(0, 3).map((p) => (
+            <article class="lc-card">
+              {p.photo && <img src={p.photo} alt={`Foto de ${p.name}`} loading="lazy" />}
+              <h3>{p.name}</h3>
+              <p class="lc-ok">✓ Cliente verificado</p>
+              <p class="lc-stars" aria-label={`${p.stars ?? 5} estrellas`}>{'★'.repeat(p.stars ?? 5)}</p>
+              <p class="lc-rtext">{p.text}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <section class="lc-offer" id="oferta">
+      <div class="lc-box">
+        <span class="lc-badge">🎁 OFERTA DEL DÍA</span>
+        {img.offer
+          ? <img class="lc-offer-img" src={img.offer} alt={lampara.name} loading="lazy" width="1200" height="1200" />
+          : <div class="lc-ph lc-offer-img"><span>📷 Foto pendiente</span><small>Imagen de producto con sus características</small></div>}
+        <div class="lc-offer-txt">
+          <p class="lc-kicker"><span>🎁 COMPRA MÁS, AHORRA MÁS</span></p>
+          <h2><span>PRECIO ESPECIAL</span> SOLO POR HOY</h2>
+          <p class="lc-sub">¿Tienes dudas? Con 30 días de garantía, no tienes nada que perder.</p>
+          <a class="lc-btn shiny-cta" href={buy}><span class="shiny-txt">PRUÉBALA SIN RIESGO</span><span class="shiny-arrow" aria-hidden="true">→</span></a>
+          <p class="lc-pill">🔒 Pago seguro &nbsp;|&nbsp; Garantía de 30 días</p>
+          <p class="lc-fine">Pruébala hoy con garantía de reembolso de 30 días.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+
+  <a class="lc-sticky" href={buy} data-sticky>APLICAR DESCUENTO Y VER DISPONIBILIDAD</a>
+</Base>
+
+<script>
+  const bar = document.querySelector<HTMLElement>('[data-prog]');
+  const sticky = document.querySelector<HTMLElement>('[data-sticky]');
+  const offer = document.getElementById('oferta');
+  const onScroll = () => {
+    const h = document.documentElement.scrollHeight - innerHeight;
+    if (bar) bar.style.width = `${Math.min(100, (scrollY / Math.max(1, h)) * 100)}%`;
+    if (sticky && offer) {
+      const r = offer.getBoundingClientRect();
+      sticky.classList.toggle('on', scrollY > 500 && !(r.top < innerHeight && r.bottom > 0));
+    }
+  };
+  addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+  document.querySelectorAll<HTMLVideoElement>('.lc-media video').forEach((v) => {
+    v.muted = true;
+    new IntersectionObserver((es) => es.forEach((e) => (e.isIntersecting ? v.play().catch(() => {}) : v.pause()))).observe(v);
+  });
+</script>
