@@ -1,0 +1,221 @@
+---
+import Base from '../layouts/Base.astro';
+import PromoBar from '../components/landing/PromoBar.astro';
+import Footer from '../components/landing/Footer.astro';
+import Seal from '../components/Seal.astro';
+import { site, photoReviews, bundles } from '../config/site';
+
+const from = Math.min(...bundles.map((b) => b.price));
+const mxn = (n: number) => '$' + n.toLocaleString('es-MX');
+
+type Reason = { t: string; body: string[]; img?: string; video?: string; poster?: string; seal?: boolean; alt?: string };
+const reasons: Reason[] = [
+  {
+    t: 'Suelda, aísla y sella en un solo paso',
+    body: [
+      'Metes un cable de cada lado, aplicas calor y listo: el anillo de soldadura se funde, el tubo se encoge y los extremos quedan sellados. <b>Todo en unos segundos</b>, sin pinzas de crimpar, sin cautín y sin vueltas de cinta.',
+    ],
+    video: '/productos/video-sellado.mp4', poster: '/productos/video-sellado.jpg', alt: 'Conector TermoConecta sellándose con calor',
+  },
+  {
+    t: 'No te faltan herramientas: te falta una conexión que no falle',
+    body: [
+      'Ya tienes pinzas, cautín y cinta en la caja. El problema no es la herramienta, es que el empalme <em>se afloja</em>, se sulfata o se despega con el calor del motor… y te toca volver a abrir todo.',
+    ],
+    img: '/productos/3-rapido.webp', alt: 'TermoConecta comparado con la soldadura tradicional',
+  },
+  {
+    t: 'Aguanta el agua, el polvo y la sal donde la cinta se rinde',
+    body: [
+      'La cinta se despega con el calor y la humedad. El crimpado deja el metal expuesto y con el tiempo se oxida.',
+      'TermoConecta tiene <b>adhesivo de fusión en los dos extremos</b>: al calentarlo sella el empalme con protección <b>IP67</b>, ideal para el cofre, el remolque, el bote o el jardín.',
+    ],
+    img: '/venta/3-disenado.webp', alt: 'Partes del conector TermoConecta: soldadura, tubo y adhesivo',
+  },
+  {
+    t: 'Ves que quedó bien hecho',
+    body: [
+      'El tubo es transparente: ves cómo se funde la soldadura y cómo se unen los cables. <b>Si se ve bien, quedó bien</b>.',
+      'Una conexión firme a la primera es la diferencia entre arreglarlo una vez o desarmarlo dos veces.',
+    ],
+    video: '/venta/prueba-tornillo.mp4', poster: '/venta/prueba-tornillo.jpg', alt: 'Prueba de resistencia de un empalme TermoConecta',
+  },
+  {
+    t: 'Un solo kit para el auto, la moto, el bote y la casa',
+    body: [
+      'Luces y estéreo del carro, cableado de la moto, el remolque, el bote, bombas, la instalación de la casa o tus proyectos eléctricos. Con <b>4 tamaños de colores</b> para cables de 26 a 10 AWG, tienes el conector correcto para cada trabajo.',
+    ],
+    img: '/productos/2-cableado.webp', alt: 'TermoConecta en el cableado de un auto',
+  },
+  {
+    t: 'Cuesta menos que una visita al eléctrico',
+    body: [
+      `Desde <b>${mxn(from)} MXN con envío gratis</b> tienes conectores para decenas de reparaciones, en un estuche organizado por tamaño. Una sola conexión mal hecha te sale más cara.`,
+    ],
+    img: '/productos/0-estuche.webp', alt: 'Estuche TermoConecta con 500 conectores',
+  },
+  {
+    t: 'Pruébalo en tu próximo trabajo, sin riesgo',
+    body: [
+      'Úsalo en la reparación que tengas pendiente. Si no te convence, tienes <b>30 días</b> para pedir tu reembolso completo. Lo único que arriesgas es volver a la cinta de aislar.',
+    ],
+    seal: true,
+  },
+];
+---
+<Base title="7 razones por las que TermoConecta está reemplazando a las pinzas, el cautín y la cinta">
+  <div class="lc-top"><PromoBar /></div>
+
+  <header class="lc-head">
+    <a href="/" class="lc-logo"><img src="/logo-termoconecta-720.webp" alt={site.name} width="720" height="240" /></a>
+    <div class="lc-prog" aria-hidden="true"><span data-prog></span></div>
+  </header>
+
+  <main>
+    <article class="lc-intro">
+      <h1>7 razones por las que TermoConecta está reemplazando a las pinzas de crimpar, el cautín y la cinta de aislar</h1>
+      <p>Tienes pinzas de crimpar, un cautín y un rollo de cinta… y aun así tus empalmes se aflojan, se sulfatan o se despegan. TermoConecta resuelve lo que ninguno de ellos hace: <b>suelda, aísla y sella la conexión en un solo paso</b>, solo con calor.</p>
+      <p>Por eso está reemplazando a los tres.</p>
+      <p class="lc-note"><b>Nota:</b> lee esto ANTES de volver a comprar cinta de aislar.</p>
+      <div class="lc-author">
+        <img src="/favicon.png" alt="" width="256" height="256" />
+        <div><b>Equipo {site.name}</b><span>Conexiones eléctricas</span></div>
+      </div>
+    </article>
+
+    <section class="lc-list">
+      {reasons.map((r, i) => (
+        <div class="lc-item">
+          <div class="lc-media">
+            {r.seal ? <Seal class="lc-seal" uid="lc" />
+              : r.video ? <video src={r.video} poster={r.poster} autoplay muted loop playsinline preload="metadata" aria-label={r.alt}></video>
+              : <img src={r.img} alt={r.alt} loading="lazy" width="1200" height="1200" />}
+          </div>
+          <div class="lc-txt">
+            <h2>{i + 1}. {r.t}</h2>
+            {r.body.map((p) => <p set:html={p} />)}
+          </div>
+        </div>
+      ))}
+    </section>
+
+    {photoReviews.length > 0 && (
+      <section class="lc-rev">
+        <h2>{site.ordersShipped ? `Más de ${site.ordersShipped.toLocaleString('es-MX')} pedidos enviados: esto dicen nuestros clientes` : 'Esto dicen nuestros clientes'}</h2>
+        <div class="lc-rev-grid">
+          {photoReviews.slice(0, 3).map((p) => (
+            <article class="lc-card">
+              <img src={p.photo} alt={`Foto de ${p.name}`} loading="lazy" />
+              <h3>{p.name}</h3>
+              <p class="lc-ok">✓ Cliente verificado</p>
+              <p class="lc-stars" aria-label={`${p.stars ?? 5} estrellas`}>{'★'.repeat(p.stars ?? 5)}</p>
+              <p class="lc-rtext">{p.text}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <section class="lc-offer" id="oferta">
+      <div class="lc-box">
+        <span class="lc-badge">🎁 OFERTA DEL DÍA</span>
+        <img class="lc-offer-img" src="/venta/1-organizador.webp" alt="Kit TermoConecta" loading="lazy" width="1200" height="1200" />
+        <div class="lc-offer-txt">
+          <p class="lc-kicker"><span>🎁 COMPRA MÁS, AHORRA MÁS</span></p>
+          <h2><span>HASTA 50% DE DESCUENTO</span> SOLO POR HOY</h2>
+          <p class="lc-sub">¿Tienes dudas? Con envío gratis y 30 días de garantía, no tienes nada que perder.</p>
+          <a class="lc-btn shiny-cta" href="/checkout"><span class="shiny-txt">PRUÉBALO SIN RIESGO</span><span class="shiny-arrow" aria-hidden="true">→</span></a>
+          <p class="lc-pill">🚚 Envío <b>GRATIS</b> por FedEx &nbsp;|&nbsp; Pago seguro</p>
+          <p class="lc-fine">Pruébalo hoy con garantía de reembolso de 30 días.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+
+  <a class="lc-sticky" href="/checkout" data-sticky>APLICAR DESCUENTO Y VER DISPONIBILIDAD</a>
+</Base>
+
+<script>
+  const bar = document.querySelector<HTMLElement>('[data-prog]');
+  const sticky = document.querySelector<HTMLElement>('[data-sticky]');
+  const offer = document.getElementById('oferta');
+  const onScroll = () => {
+    const h = document.documentElement.scrollHeight - innerHeight;
+    if (bar) bar.style.width = `${Math.min(100, (scrollY / Math.max(1, h)) * 100)}%`;
+    if (sticky && offer) {
+      const r = offer.getBoundingClientRect();
+      const inOffer = r.top < innerHeight && r.bottom > 0;
+      sticky.classList.toggle('on', scrollY > 500 && !inOffer);
+    }
+  };
+  addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+  document.querySelectorAll<HTMLVideoElement>('.lc-media video').forEach((v) => {
+    v.muted = true;
+    const play = () => v.play().catch(() => {});
+    new IntersectionObserver((es) => es.forEach((e) => (e.isIntersecting ? play() : v.pause()))).observe(v);
+  });
+</script>
+
+<style>
+  :root { --lc-ink: #14213d; --lc-orange: #f0712f; }
+  .lc-top { position: sticky; top: 0; z-index: 30; }
+  .lc-head { background: #fff; border-bottom: 1px solid #eee; padding: 12px 16px 10px; text-align: center; }
+  .lc-logo img { width: 190px; height: auto; display: inline-block; }
+  .lc-prog { max-width: 850px; margin: 10px auto 0; height: 7px; border-radius: 99px; background: #e6e9ef; overflow: hidden; }
+  .lc-prog span { display: block; height: 100%; width: 0; background: var(--lc-orange); border-radius: 99px; transition: width .1s linear; }
+
+  main { color: var(--lc-ink); }
+  .lc-intro { max-width: 760px; margin: 0 auto; padding: 32px 18px 10px; }
+  .lc-intro h1 { font-size: clamp(26px, 5.2vw, 40px); line-height: 1.2; font-weight: 700; margin: 0 0 18px; }
+  .lc-intro p { font-size: clamp(16px, 2.4vw, 19px); line-height: 1.65; margin: 0 0 14px; color: #2b3446; }
+  .lc-note { background: #fff3ec; border-left: 4px solid var(--lc-orange); padding: 12px 16px; border-radius: 4px; }
+  .lc-author { display: inline-flex; align-items: center; gap: 12px; border: 1px solid #e3e3e3; border-radius: 10px; padding: 10px 16px 10px 10px; margin-top: 6px; }
+  .lc-author img { width: 56px; height: 56px; object-fit: cover; border-radius: 50%; border: 1px solid #eee; background: #fff; }
+  .lc-author b { display: block; font-size: 15px; }
+  .lc-author span { font-size: 13px; color: var(--lc-orange); font-weight: 700; }
+
+  .lc-list { max-width: 900px; margin: 0 auto; padding: 20px 18px 40px; display: grid; gap: 48px; }
+  .lc-item { display: grid; gap: 18px; align-items: center; }
+  .lc-media img, .lc-media video { width: 100%; height: auto; display: block; border-radius: 12px; aspect-ratio: 1; object-fit: cover; background: #f3f3f3; }
+  .lc-media :global(.lc-seal) { width: 70%; max-width: 260px; height: auto; display: block; margin: 0 auto; filter: drop-shadow(0 4px 8px rgba(0,0,0,.2)); }
+  .lc-txt h2 { font-size: clamp(24px, 4.4vw, 32px); line-height: 1.25; font-weight: 700; margin: 0 0 14px; }
+  .lc-txt p { font-size: clamp(16px, 2.3vw, 18px); line-height: 1.65; margin: 0 0 14px; color: #2b3446; }
+  @media (min-width: 760px) {
+    .lc-item { grid-template-columns: 1fr 1fr; gap: 48px; }
+  }
+
+  .lc-rev { background: #fdf6f0; padding: 48px 14px; }
+  .lc-rev h2 { text-align: center; font-size: clamp(24px, 4.2vw, 34px); line-height: 1.25; max-width: 900px; margin: 0 auto 28px; }
+  .lc-rev-grid { max-width: 1050px; margin: 0 auto; display: grid; gap: 20px; }
+  @media (min-width: 760px) { .lc-rev-grid { grid-template-columns: repeat(3, 1fr); align-items: start; } }
+  .lc-card { background: #fff; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,.08); padding: 12px 14px 20px; text-align: center; }
+  .lc-card img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 10px; display: block; }
+  .lc-card h3 { margin: 14px 0 4px; font-size: 19px; }
+  .lc-ok { margin: 0; color: #2f9e4f; font-weight: 700; font-size: 14px; }
+  .lc-stars { margin: 6px 0 10px; color: #f5b400; font-size: 22px; letter-spacing: 2px; }
+  .lc-rtext { margin: 0; font-size: 15px; line-height: 1.6; color: #333; }
+
+  .lc-offer { padding: 48px 14px 60px; }
+  .lc-box { position: relative; max-width: 900px; margin: 0 auto; border: 1.5px dashed #ccc; border-radius: 10px; padding: 34px 18px 24px; display: grid; gap: 20px; align-items: center; }
+  @media (min-width: 760px) { .lc-box { grid-template-columns: 1fr 1fr; padding: 40px 28px 30px 0; } .lc-offer-img { border-radius: 0 !important; } }
+  .lc-badge { position: absolute; top: -17px; left: 50%; transform: translateX(-50%); background: #d63131; color: #fff; font-weight: 700; font-size: 15px; padding: 6px 16px; border-radius: 6px; white-space: nowrap; }
+  .lc-offer-img { width: 100%; height: auto; display: block; border-radius: 10px; }
+  .lc-offer-txt { text-align: center; }
+  .lc-kicker { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 700; letter-spacing: .06em; margin: 0 0 10px; }
+  .lc-kicker::before, .lc-kicker::after { content: ''; flex: 1; height: 1px; background: #ddd; }
+  .lc-offer h2 { font-size: clamp(28px, 4.6vw, 38px); line-height: 1.15; margin: 0 0 12px; font-weight: 700; }
+  .lc-offer h2 span { color: var(--lc-orange); }
+  .lc-sub { font-size: 15px; line-height: 1.5; color: #333; margin: 0 0 16px; }
+  .lc-btn { display: flex; justify-content: center; align-items: center; gap: 10px; text-decoration: none; color: #fff; border-radius: 10px; font-weight: 700; font-size: clamp(18px, 2.6vw, 22px); padding: 18px 12px; }
+  .lc-pill { background: #f4f4f4; border-radius: 6px; padding: 10px; font-size: 14px; margin: 10px 0 12px; color: #333; }
+  .lc-fine { font-size: 13px; color: #333; margin: 0; }
+
+  .lc-sticky { position: fixed; left: 50%; bottom: 12px; transform: translate(-50%, 140%); width: min(850px, calc(100% - 24px)); z-index: 40;
+    background: #57b85a; color: #fff; text-decoration: none; text-align: center; font-weight: 700; font-size: clamp(14px, 2.6vw, 22px);
+    padding: 14px 10px; border-radius: 8px; box-shadow: 0 6px 18px rgba(0,0,0,.25); transition: transform .3s ease; letter-spacing: .02em; }
+  .lc-sticky.on { transform: translate(-50%, 0); }
+  .lc-sticky:hover { background: #4aa64d; }
+</style>

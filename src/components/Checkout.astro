@@ -1,5 +1,6 @@
 ---
 import { site, bundles, defaultBundle, upsell, checkoutUrl } from '../config/site';
+import Seal from './Seal.astro';
 const mxn = (n: number) =>
   new Intl.NumberFormat('es-MX', { style: 'currency', currency: 'MXN', minimumFractionDigits: 0, maximumFractionDigits: 2 }).format(n) + ' MXN';
 const pk = import.meta.env.PUBLIC_STRIPE_PUBLISHABLE_KEY ?? '';
@@ -85,20 +86,7 @@ const estados = ['Aguascalientes','Baja California','Baja California Sur','Campe
     <p class="ssl"><span aria-hidden="true">🔒</span> Pago seguro con encriptación SSL de 256 bits</p>
 
     <div class="gar">
-      <svg class="seal" viewBox="0 0 200 200" aria-hidden="true">
-        <defs>
-          <radialGradient id="gold" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#fff3b0"/><stop offset=".55" stop-color="#f2c230"/><stop offset="1" stop-color="#b8860b"/></radialGradient>
-          <path id="arcTop" d="M40 100 A60 60 0 0 1 160 100"/>
-          <path id="arcBot" d="M36 100 A64 64 0 0 0 164 100"/>
-        </defs>
-        <polygon fill="url(#gold)" points={Array.from({ length: 48 }, (_, i) => { const r = i % 2 ? 86 : 98; const a = (i * Math.PI) / 24; return `${100 + r * Math.cos(a)},${100 + r * Math.sin(a)}`; }).join(' ')} />
-        <circle cx="100" cy="100" r="74" fill="#2b2b2b" stroke="#f2c230" stroke-width="4"/>
-        <circle cx="100" cy="100" r="44" fill="url(#gold)"/>
-        <text font-family="Open Sans, sans-serif" font-weight="700" font-size="17" fill="#fff" letter-spacing="1"><textPath href="#arcTop" startOffset="50%" text-anchor="middle">GARANTÍA</textPath></text>
-        <text font-family="Open Sans, sans-serif" font-weight="700" font-size="15" fill="#fff" letter-spacing="1"><textPath href="#arcBot" startOffset="50%" text-anchor="middle">TOTAL</textPath></text>
-        <text x="100" y="108" text-anchor="middle" font-family="Open Sans, sans-serif" font-weight="800" font-size="40" fill="#2b2b2b">30</text>
-        <text x="100" y="128" text-anchor="middle" font-family="Open Sans, sans-serif" font-weight="700" font-size="14" fill="#2b2b2b">DÍAS</text>
-      </svg>
+      <Seal />
       <h3>GARANTÍA DE REEMBOLSO DE 30 DÍAS</h3>
       <p>Si no quedas satisfecho con TermoConecta, tienes 30 días de garantía en todas tus compras. Solo contacta a nuestro servicio al cliente para un reembolso completo o un reemplazo.</p>
     </div>
@@ -302,7 +290,7 @@ const estados = ['Aguascalientes','Baja California','Baja California Sur','Campe
   .pm img { height: 38px; width: auto; display: block; }
   .ssl { text-align: center; font-size: 15px; color: #333; margin: 6px 0 18px; }
   .gar { text-align: center; border-bottom: 1px solid #d5d5d5; padding-bottom: 18px; }
-  .gar .seal { width: 120px; height: 120px; display: block; margin: 0 auto 14px; filter: drop-shadow(0 2px 3px rgba(0,0,0,.2)); }
+  .gar :global(.seal) { width: 120px; height: 120px; display: block; margin: 0 auto 14px; filter: drop-shadow(0 2px 3px rgba(0,0,0,.2)); }
   .gar h3 { font-size: 17px; color: #2b2b2b; margin: 0 0 10px; }
   .gar p { font-size: 14.5px; color: #333; line-height: 1.5; margin: 0; }
   @media (min-width: 700px) { .co-buy-main { font-size: 30px; } .co-buy-sub { font-size: 14px; } .gar h3 { font-size: 24px; } .gar p { font-size: 16px; } }
