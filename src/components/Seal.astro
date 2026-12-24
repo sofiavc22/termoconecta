@@ -10,8 +10,8 @@ const { class: cls = 'seal', uid = '' } = Astro.props as { class?: string; uid?:
   <polygon fill={`url(#gold${uid})`} points={Array.from({ length: 48 }, (_, i) => { const r = i % 2 ? 86 : 98; const a = (i * Math.PI) / 24; return `${100 + r * Math.cos(a)},${100 + r * Math.sin(a)}`; }).join(' ')} />
   <circle cx="100" cy="100" r="74" fill="#2b2b2b" stroke="#f2c230" stroke-width="4"/>
   <circle cx="100" cy="100" r="44" fill={`url(#gold${uid})`}/>
-  <text font-family="Open Sans, sans-serif" font-weight="700" font-size="17" fill="#fff" letter-spacing="1"><textPath href={`#arcTop${uid}`} startOffset="50%" text-anchor="middle">GARANTÍA</textPath></text>
-  <text font-family="Open Sans, sans-serif" font-weight="700" font-size="15" fill="#fff" letter-spacing="1"><textPath href={`#arcBot${uid}`} startOffset="50%" text-anchor="middle">TOTAL</textPath></text>
-  <text x="100" y="108" text-anchor="middle" font-family="Open Sans, sans-serif" font-weight="800" font-size="40" fill="#2b2b2b">30</text>
-  <text x="100" y="128" text-anchor="middle" font-family="Open Sans, sans-serif" font-weight="700" font-size="14" fill="#2b2b2b">DÍAS</text>
+  <text font-family="Manrope, sans-serif" font-weight="700" font-size="17" fill="#fff" letter-spacing="1"><textPath href={`#arcTop${uid}`} startOffset="50%" text-anchor="middle">GARANTÍA</textPath></text>
+  <text font-family="Manrope, sans-serif" font-weight="700" font-size="15" fill="#fff" letter-spacing="1"><textPath href={`#arcBot${uid}`} startOffset="50%" text-anchor="middle">TOTAL</textPath></text>
+  <text x="100" y="108" text-anchor="middle" font-family="Manrope, sans-serif" font-weight="800" font-size="40" fill="#2b2b2b">30</text>
+  <text x="100" y="128" text-anchor="middle" font-family="Manrope, sans-serif" font-weight="700" font-size="14" fill="#2b2b2b">DÍAS</text>
 </svg>
